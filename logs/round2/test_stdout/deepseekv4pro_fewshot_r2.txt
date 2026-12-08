@@ -1,0 +1,52 @@
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] model=deepseek/deepseek-v4-pro-0813 pin=deepinfra/fp8 reasoning=off max_tokens=1000 sentences=300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 25/300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 50/300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 75/300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 100/300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 125/300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 150/300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 175/300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 200/300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 225/300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 250/300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 275/300
+[deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2] 300/300
+{
+  "tag": "deepseekv4pro_fewshot_test_off_deepinfra-fp8_r2",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "run": 2,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.8203,
+  "macro_f1": 0.7986,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 267674,
+  "completion_tokens": 11023,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.174703,
+  "cost_per_1000_sentences_usd": 0.5823,
+  "median_latency_s": 0.887,
+  "elapsed_s": 87.5
+}
+              precision    recall  f1-score   support
+
+         LOC       0.90      0.93      0.91       206
+        MISC       0.70      0.59      0.64       177
+         ORG       0.81      0.63      0.71        62
+         PER       0.91      0.96      0.93       139
+
+   micro avg       0.84      0.80      0.82       584
+   macro avg       0.83      0.78      0.80       584
+weighted avg       0.83      0.80      0.81       584
+

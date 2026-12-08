@@ -1,0 +1,4 @@
+XLM-R base (three seeds) on the fresh test set (Step 3). No training.
+seed 1: AlbNER test 0.7692 (saved 0.7692), fresh micro 0.6430 macro 0.6414
+seed 2: AlbNER test 0.7895 (saved 0.7895), fresh micro 0.6667 macro 0.6738
+seed 3: AlbNER test 0.7746 (saved 0.7746), fresh micro 0.6635 macro 0.6623

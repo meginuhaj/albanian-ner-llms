@@ -1,0 +1,22 @@
+Paired bootstrap for recall on seen and unseen test entities (main.tex, Section 4.5).
+2000 resamples, seed 42. * = 95% CI excludes 0.
+
+== Recall on seen entities
+  Mistral Large 4  0.935  vs  XLM-R large  0.920   diff +0.015 [-0.017, +0.045] 
+  Mistral Large 4  0.935  vs  XLM-R base   0.912   diff +0.023 [-0.016, +0.060] 
+  Gemma 4 31B      0.914  vs  XLM-R large  0.920   diff -0.005 [-0.041, +0.029] 
+  Gemma 4 31B      0.914  vs  XLM-R base   0.912   diff +0.003 [-0.040, +0.044] 
+  Qwen3.8 27B      0.887  vs  XLM-R large  0.920   diff -0.033 [-0.073, +0.006] 
+  Qwen3.8 27B      0.887  vs  XLM-R base   0.912   diff -0.024 [-0.067, +0.019] 
+  DeepSeek V4 Pro  0.907  vs  XLM-R large  0.920   diff -0.012 [-0.051, +0.022] 
+  DeepSeek V4 Pro  0.907  vs  XLM-R base   0.912   diff -0.004 [-0.045, +0.034] 
+
+== Recall on unseen entities
+  Mistral Large 4  0.763  vs  XLM-R large  0.693   diff +0.070 [+0.036, +0.107]*
+  Mistral Large 4  0.763  vs  XLM-R base   0.705   diff +0.058 [+0.017, +0.101]*
+  Gemma 4 31B      0.736  vs  XLM-R large  0.693   diff +0.043 [+0.009, +0.081]*
+  Gemma 4 31B      0.736  vs  XLM-R base   0.705   diff +0.031 [-0.007, +0.071] 
+  Qwen3.8 27B      0.716  vs  XLM-R large  0.693   diff +0.023 [-0.017, +0.067] 
+  Qwen3.8 27B      0.716  vs  XLM-R base   0.705   diff +0.011 [-0.033, +0.057] 
+  DeepSeek V4 Pro  0.720  vs  XLM-R large  0.693   diff +0.027 [-0.006, +0.061] 
+  DeepSeek V4 Pro  0.720  vs  XLM-R base   0.705   diff +0.015 [-0.023, +0.054] 

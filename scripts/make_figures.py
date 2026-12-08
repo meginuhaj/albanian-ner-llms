@@ -1,0 +1,163 @@
+"""Figures for the AINA 2027 paper (page plan): grayscale, sized for the
+single-column svproc text block (about 12 cm wide).
+
+Figure 1, accuracy against cost: few-shot micro F1 (mean of 3 pinned runs, bar = lowest to
+highest run) against cost per 1,000 test sentences (log scale), one point per model. The
+cost frontier joins the models that no cheaper model beats. Fine-tuned XLM-R large and base
+are shown as horizontal reference lines (mean over 3 seeds, shaded range), since they have
+no per-request API cost.
+
+Figure 2, accuracy against serving precision: gpt-oss 120B, few-shot, reasoning low, the same
+model ID on five pinned backends and unpinned. Each of the 3 runs is a dot; the bar is the
+mean.
+
+All numbers are read from the prediction files' config blocks; nothing is typed in.
+Output: paper/figures/fig_cost_frontier.pdf and fig_precision.pdf (plus .png previews).
+
+Usage, from inside scripts/:  python make_figures.py
+"""
+import glob, json, os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.ticker
+
+P = "../predictions/round2"
+OUT = "../paper/figures"
+os.makedirs(OUT, exist_ok=True)
+# Springer: figure lettering "optimum size 8-12 points". Figures are drawn at the width
+# they are printed (0.9 x 12.2 cm text width = 4.32 in), so sizes in the file are sizes on paper.
+W = 0.9 * 12.2 / 2.54
+FS = 8  # smallest lettering, in points
+plt.rcParams.update({"font.family": "serif", "font.size": FS, "axes.linewidth": 0.6,
+                     "xtick.major.width": 0.6, "ytick.major.width": 0.6, "pdf.fonttype": 42})
+
+
+def runs(pattern):
+    files = sorted(glob.glob(f"{P}/{pattern}_r[123].json"))
+    assert len(files) == 3, (pattern, files)
+    return [json.load(open(f))["config"] for f in files]
+
+
+def mean(xs):
+    return sum(xs) / len(xs)
+
+
+# ---- Figure 1: accuracy against cost ------------------------------------------------
+
+MODELS = [  # label, file pattern, earlier model?
+    ("Mistral Large 4", "mistrallarge4_fewshot_test_low_mistral-zdr", False),
+    ("Gemma 4 31B", "gemma4-31b_fewshot_test_off_deepinfra-fp8", False),
+    ("Qwen3.8 27B", "qwen38-27b_fewshot_test_off_deepinfra-fp8", False),
+    ("DeepSeek V4 Pro", "deepseekv4pro_fewshot_test_off_deepinfra-fp8", False),
+    ("gpt-oss-120b", "gptoss120b_fewshot_test_low_deepinfra-bf16", False),
+    ("gpt-oss-120b (high)", "gptoss120b_fewshot_test_high_deepinfra-bf16", False),
+    ("gpt-oss-20b", "gptoss20b_fewshot_test_low_deepinfra-bf16", False),
+    ("Mistral Small 3.2", "mistralsmall32_fewshot_test_none_deepinfra-fp8", True),
+    ("Qwen2.5 72B", "qwen25-72b_fewshot_test_none_deepinfra-fp8", True),
+    ("Llama 3.1 8B", "llama31-8b_fewshot_test_none_deepinfra-fp8", True),
+]
+pts = []
+for label, pat, old in MODELS:
+    c = runs(pat)
+    f1 = [x["micro_f1"] for x in c]
+    pts.append({"label": label, "old": old, "cost": mean([x["cost_per_1000_sentences_usd"] for x in c]),
+                "f1": mean(f1), "lo": min(f1), "hi": max(f1)})
+
+
+def xlmr(size):
+    f1 = [json.load(open(f))["config"]["micro_f1"] for f in sorted(glob.glob(f"{P}/xlmr/xlmr-{size}_seed[123].json"))]
+    assert len(f1) == 3, size
+    return mean(f1), min(f1), max(f1)
+
+
+fig, ax = plt.subplots(figsize=(W, 3.25))
+(lm, llo, lhi), (bm, blo, bhi) = xlmr("large"), xlmr("base")
+ax.axhspan(llo, lhi, color="0.93", zorder=0, lw=0)  # range of the 3 large seeds
+ax.axhline(lm, color="0.4", ls="--", lw=0.8, zorder=1,
+           label="XLM-R large, fine-tuned")
+ax.axhline(bm, color="0.4", ls=":", lw=0.9, zorder=1, label="XLM-R base, fine-tuned")
+
+for p in pts:
+    ax.errorbar(p["cost"], p["f1"], yerr=[[p["f1"] - p["lo"]], [p["hi"] - p["f1"]]], fmt="none",
+                ecolor="0.4", elinewidth=0.6, capsize=0, zorder=2)
+    ax.plot(p["cost"], p["f1"], marker="o" if not p["old"] else "s", ms=4.5,
+            mfc="black" if not p["old"] else "white", mec="black", mew=0.8, ls="none", zorder=3)
+
+# cost frontier: sort by cost, keep each model that beats every cheaper one
+front, best = [], -1
+for p in sorted(pts, key=lambda q: q["cost"]):
+    if p["f1"] > best:
+        front.append(p)
+        best = p["f1"]
+ax.plot([p["cost"] for p in front], [p["f1"] for p in front], color="black", lw=0.8, zorder=2)
+
+OFFSET = {  # label placement (points), set by eye after rendering
+    "Mistral Large 4": (-4, 6, "right"), "Gemma 4 31B": (-4, 7, "right"), "Qwen3.8 27B": (4, -7, "left"),
+    "DeepSeek V4 Pro": (6, 0, "left"), "gpt-oss-120b": (5, -3, "left"), "gpt-oss-120b (high)": (5, -6, "left"),
+    "gpt-oss-20b": (4, -11, "left"), "Mistral Small 3.2": (5, 2, "left"), "Qwen2.5 72B": (5, -3, "left"),
+    "Llama 3.1 8B": (5, -3, "left"),
+}
+for p in pts:
+    dx, dy, ha = OFFSET[p["label"]]
+    ax.annotate(p["label"], (p["cost"], p["f1"]), xytext=(dx, dy), textcoords="offset points",
+                fontsize=FS, ha=ha, va="center",
+                bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.85), zorder=5)
+
+ax.set_xscale("log")
+# plain dollar ticks instead of 10^x (the exponents would print below 8 pt)
+ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"${v:g}"))
+ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+ax.set_xlabel("Cost per 1,000 test sentences (USD, log scale)")
+ax.set_ylabel("Micro F1, few-shot")
+ax.grid(True, which="major", color="0.88", lw=0.4)
+ax.set_axisbelow(True)
+for s in ("top", "right"):
+    ax.spines[s].set_visible(False)
+ax.plot([], [], marker="o", ms=4, mfc="black", mec="black", ls="none", label="2025–26 models")
+ax.plot([], [], marker="s", ms=4, mfc="white", mec="black", ls="none", label="earlier models")
+ax.legend(loc="lower right", fontsize=FS, frameon=False, handletextpad=0.4, handlelength=2.2,
+          borderaxespad=0.2)
+fig.tight_layout(pad=0.3)
+for ext in ("pdf", "png"):
+    fig.savefig(f"{OUT}/fig_cost_frontier.{ext}", dpi=300)
+plt.close(fig)
+
+# ---- Figure 2: accuracy against serving precision -----------------------------------
+
+BACKENDS = [  # label, pattern
+    ("DeepInfra\nbf16", "gptoss120b_fewshot_test_low_deepinfra-bf16"),
+    ("Cerebras\nfp16", "gptoss120b_fewshot_test_low_cerebras-fp16"),
+    ("CoreWeave\nfp4", "gptoss120b_fewshot_test_low_coreweave-fp4"),
+    ("Nebius\nfp4", "gptoss120b_fewshot_test_low_nebius-fp4"),
+    ("Venice\nint4", "gptoss120b_fewshot_test_low_venice-int4"),
+    ("unpinned", "gptoss120b_fewshot_test_low_unpinned"),
+]
+fig, ax = plt.subplots(figsize=(W, 2.45))
+for i, (label, pat) in enumerate(BACKENDS):
+    f1 = [x["micro_f1"] for x in runs(pat)]
+    ax.plot([i - 0.18, i + 0.18], [mean(f1)] * 2, color="black", lw=1.2, zorder=3)
+    ax.plot([i] * 3, f1, marker="o", ms=3.5, mfc="white", mec="black", mew=0.7, ls="none", zorder=4)
+    ax.annotate(f"{mean(f1):.3f}", (i, max(f1)), xytext=(0, 5), textcoords="offset points",
+                ha="center", fontsize=FS)
+ax.axvline(len(BACKENDS) - 1.5, color="0.7", lw=0.5, ls=":")
+ax.set_xticks(range(len(BACKENDS)))
+ax.set_xticklabels([b[0] for b in BACKENDS], fontsize=FS)
+ax.set_xlim(-0.5, len(BACKENDS) - 0.5)
+ax.set_ylabel("Micro F1, few-shot")
+ax.grid(True, axis="y", color="0.88", lw=0.4)
+ax.set_axisbelow(True)
+for s in ("top", "right"):
+    ax.spines[s].set_visible(False)
+lo, hi = ax.get_ylim()
+ax.set_ylim(lo, hi + 0.004)
+fig.tight_layout(pad=0.3)
+for ext in ("pdf", "png"):
+    fig.savefig(f"{OUT}/fig_precision.{ext}", dpi=300)
+plt.close(fig)
+
+for p in sorted(pts, key=lambda q: q["cost"]):
+    print(f"{p['label']:22s} cost/1k {p['cost']:.3f}  F1 {p['f1']:.3f}  {'frontier' if p in front else ''}")
+print("XLM-R large", [round(v, 3) for v in xlmr("large")], "base", [round(v, 3) for v in xlmr("base")])
+print("wrote", OUT)

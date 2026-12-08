@@ -1,0 +1,57 @@
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] model=openai/gpt-oss-20b pin=deepinfra/bf16 reasoning=high max_tokens=32000 sentences=300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 25/300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 50/300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 75/300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 100/300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 125/300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 150/300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 175/300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 200/300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 225/300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 250/300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 275/300
+[gptoss20b_fewshot_test_high_deepinfra-bf16_r3] 300/300
+{
+  "tag": "gptoss20b_fewshot_test_high_deepinfra-bf16_r3",
+  "model": "openai/gpt-oss-20b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/bf16",
+  "reasoning": "high",
+  "run": 3,
+  "max_tokens": 32000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.6436,
+  "macro_f1": 0.6427,
+  "complete": false,
+  "api_errors": 2,
+  "retried_requests": 14,
+  "json_failures": 40,
+  "truncated": 40,
+  "backend_error_replies": 0,
+  "providers": {
+    "DeepInfra": 298
+  },
+  "prompt_tokens": 270700,
+  "completion_tokens": 1931646,
+  "reasoning_tokens": 1530933,
+  "cost_usd": 0.277838,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.9323,
+  "median_latency_s": 7.166,
+  "elapsed_s": 5263.5
+}
+              precision    recall  f1-score   support
+
+         LOC       0.79      0.64      0.70       206
+        MISC       0.61      0.39      0.48       177
+         ORG       0.80      0.53      0.64        62
+         PER       0.85      0.67      0.75       139
+
+   micro avg       0.76      0.56      0.64       584
+   macro avg       0.76      0.56      0.64       584
+weighted avg       0.75      0.56      0.64       584
+
+Errors: {"Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'openai/gpt-oss-20b is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok', 'provider_name': 'D": 2}
+WARNING: INCOMPLETE RUN, 2 failed requests scored as empty. Rerun it.

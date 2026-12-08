@@ -1,0 +1,119 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 3795.96it/s]
+[transformers] [1mXLMRobertaForTokenClassification LOAD REPORT[0m from: xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+roberta.pooler.dense.weight | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+classifier.weight           | MISSING    | 
+classifier.bias             | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+Map:   0%|          | 0/500 [00:00<?, ? examples/s]
+Map: 100%|██████████| 500/500 [00:00<00:00, 16624.67 examples/s]
+
+Map:   0%|          | 0/100 [00:00<?, ? examples/s]
+Map: 100%|██████████| 100/100 [00:00<00:00, 15167.63 examples/s]
+
+Map:   0%|          | 0/300 [00:00<?, ? examples/s]
+Map: 100%|██████████| 300/300 [00:00<00:00, 20379.17 examples/s]
+{'loss': '2.049', 'grad_norm': '12.56', 'learning_rate': '2.813e-06', 'epoch': '0.3125'}
+{'loss': '1.912', 'grad_norm': '12.25', 'learning_rate': '5.938e-06', 'epoch': '0.625'}
+{'loss': '1.455', 'grad_norm': '10.37', 'learning_rate': '9.063e-06', 'epoch': '0.9375'}
+{'eval_loss': '0.8007', 'eval_f1': '0', 'eval_runtime': '1.547', 'eval_samples_per_second': '64.62', 'eval_steps_per_second': '4.524', 'epoch': '1'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.83it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.83it/s]
+{'loss': '0.8314', 'grad_norm': '4.508', 'learning_rate': '1.219e-05', 'epoch': '1.25'}
+{'loss': '0.7418', 'grad_norm': '2.732', 'learning_rate': '1.531e-05', 'epoch': '1.562'}
+{'loss': '0.6237', 'grad_norm': '2.658', 'learning_rate': '1.844e-05', 'epoch': '1.875'}
+{'eval_loss': '0.5162', 'eval_f1': '0', 'eval_runtime': '1.628', 'eval_samples_per_second': '61.42', 'eval_steps_per_second': '4.299', 'epoch': '2'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.38it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.37it/s]
+{'loss': '0.5845', 'grad_norm': '1.781', 'learning_rate': '1.983e-05', 'epoch': '2.188'}
+{'loss': '0.4536', 'grad_norm': '2.664', 'learning_rate': '1.948e-05', 'epoch': '2.5'}
+{'loss': '0.4565', 'grad_norm': '4.052', 'learning_rate': '1.913e-05', 'epoch': '2.812'}
+{'eval_loss': '0.3731', 'eval_f1': '0.4915', 'eval_runtime': '1.582', 'eval_samples_per_second': '63.22', 'eval_steps_per_second': '4.426', 'epoch': '3'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.60it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.60it/s]
+{'loss': '0.4563', 'grad_norm': '4.924', 'learning_rate': '1.878e-05', 'epoch': '3.125'}
+{'loss': '0.3873', 'grad_norm': '12.16', 'learning_rate': '1.844e-05', 'epoch': '3.438'}
+{'loss': '0.2777', 'grad_norm': '2.087', 'learning_rate': '1.809e-05', 'epoch': '3.75'}
+{'eval_loss': '0.2217', 'eval_f1': '0.6773', 'eval_runtime': '1.641', 'eval_samples_per_second': '60.93', 'eval_steps_per_second': '4.265', 'epoch': '4'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.02it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.02it/s]
+{'loss': '0.2678', 'grad_norm': '5.922', 'learning_rate': '1.774e-05', 'epoch': '4.062'}
+{'loss': '0.2196', 'grad_norm': '6.625', 'learning_rate': '1.74e-05', 'epoch': '4.375'}
+{'loss': '0.1806', 'grad_norm': '9.514', 'learning_rate': '1.705e-05', 'epoch': '4.688'}
+{'loss': '0.1989', 'grad_norm': '2.913', 'learning_rate': '1.67e-05', 'epoch': '5'}
+{'eval_loss': '0.1972', 'eval_f1': '0.7174', 'eval_runtime': '1.653', 'eval_samples_per_second': '60.51', 'eval_steps_per_second': '4.236', 'epoch': '5'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.82it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.82it/s]
+{'loss': '0.1436', 'grad_norm': '3.95', 'learning_rate': '1.635e-05', 'epoch': '5.312'}
+{'loss': '0.1317', 'grad_norm': '2.523', 'learning_rate': '1.601e-05', 'epoch': '5.625'}
+{'loss': '0.1658', 'grad_norm': '6.047', 'learning_rate': '1.566e-05', 'epoch': '5.938'}
+{'eval_loss': '0.1833', 'eval_f1': '0.7569', 'eval_runtime': '1.65', 'eval_samples_per_second': '60.6', 'eval_steps_per_second': '4.242', 'epoch': '6'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.48it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.48it/s]
+{'loss': '0.1067', 'grad_norm': '4.767', 'learning_rate': '1.531e-05', 'epoch': '6.25'}
+{'loss': '0.1198', 'grad_norm': '4.927', 'learning_rate': '1.497e-05', 'epoch': '6.562'}
+{'loss': '0.1133', 'grad_norm': '4.514', 'learning_rate': '1.462e-05', 'epoch': '6.875'}
+{'eval_loss': '0.2241', 'eval_f1': '0.6793', 'eval_runtime': '1.642', 'eval_samples_per_second': '60.9', 'eval_steps_per_second': '4.263', 'epoch': '7'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.40it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.40it/s]
+{'loss': '0.1484', 'grad_norm': '11.8', 'learning_rate': '1.427e-05', 'epoch': '7.188'}
+{'loss': '0.09158', 'grad_norm': '6.041', 'learning_rate': '1.392e-05', 'epoch': '7.5'}
+{'loss': '0.06964', 'grad_norm': '3.853', 'learning_rate': '1.358e-05', 'epoch': '7.812'}
+{'eval_loss': '0.1943', 'eval_f1': '0.7955', 'eval_runtime': '1.641', 'eval_samples_per_second': '60.92', 'eval_steps_per_second': '4.265', 'epoch': '8'}
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.09s/it]
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.09s/it]
+Traceback (most recent call last):
+  File "/opt/miniconda3/envs/albner/lib/python3.11/site-packages/torch/serialization.py", line 1003, in save
+    _save(
+  File "/opt/miniconda3/envs/albner/lib/python3.11/site-packages/torch/serialization.py", line 1312, in _save
+    zip_file.write_record(name, storage, num_bytes)
+RuntimeError: ios_base::clear: unspecified iostream_category error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<repo>/scripts/run_xlmr_seeds.py", line 128, in <module>
+  File "/opt/miniconda3/envs/albner/lib/python3.11/site-packages/transformers/trainer.py", line 1458, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/envs/albner/lib/python3.11/site-packages/transformers/trainer.py", line 1540, in _inner_training_loop
+    self._run_epoch(
+  File "/opt/miniconda3/envs/albner/lib/python3.11/site-packages/transformers/trainer.py", line 1841, in _run_epoch
+    self._maybe_log_save_evaluate(
+  File "/opt/miniconda3/envs/albner/lib/python3.11/site-packages/transformers/trainer.py", line 2129, in _maybe_log_save_evaluate
+    self._save_checkpoint(model, trial)
+object address  : 0x16b717880
+object refcount : 2
+object type     : 0x10053a2a0
+object type name: RuntimeError
+

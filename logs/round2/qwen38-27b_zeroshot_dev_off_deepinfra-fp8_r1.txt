@@ -1,0 +1,39 @@
+{
+  "tag": "qwen38-27b_zeroshot_dev_off_deepinfra-fp8_r1",
+  "model": "qwen/qwen3.8-27b",
+  "mode": "zeroshot",
+  "split": "dev",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 100,
+  "micro_f1": 0.7157,
+  "macro_f1": 0.6603,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "DeepInfra": 100
+  },
+  "prompt_tokens": 21320,
+  "completion_tokens": 2678,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.008219,
+  "cost_per_1000_sentences_usd": 0.0822,
+  "median_latency_s": 0.894,
+  "elapsed_s": 21.7
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.85      0.75      0.80        60
+        MISC       0.62      0.20      0.30        40
+         ORG       0.75      0.63      0.69        19
+         PER       0.93      0.79      0.86        53
+
+   micro avg       0.84      0.62      0.72       172
+   macro avg       0.79      0.59      0.66       172
+weighted avg       0.81      0.62      0.69       172

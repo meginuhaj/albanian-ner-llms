@@ -1,0 +1,42 @@
+{
+  "tag": "gemma4-31b_fewshot_test_off_deepinfra-fp8_r1_fixed5-pool500-s1",
+  "model": "google/gemma-4-31b-it",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7716,
+  "macro_f1": 0.7407,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 281342,
+  "completion_tokens": 10910,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.060632,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.2021,
+  "median_latency_s": 1.752,
+  "elapsed_s": 140.3
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.88      0.89      0.89       206
+        MISC       0.65      0.41      0.50       177
+         ORG       0.75      0.58      0.65        62
+         PER       0.89      0.95      0.92       139
+
+   micro avg       0.82      0.73      0.77       584
+   macro avg       0.79      0.71      0.74       584
+weighted avg       0.80      0.73      0.75       584

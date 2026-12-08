@@ -1,0 +1,53 @@
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] model=openai/gpt-oss-20b pin=deepinfra/bf16 reasoning=low max_tokens=16000 sentences=300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 25/300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 50/300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 75/300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 100/300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 125/300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 150/300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 175/300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 200/300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 225/300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 250/300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 275/300
+[gptoss20b_zeroshot_test_low_deepinfra-bf16_r1] 300/300
+{
+  "tag": "gptoss20b_zeroshot_test_low_deepinfra-bf16_r1",
+  "model": "openai/gpt-oss-20b",
+  "mode": "zeroshot",
+  "split": "test",
+  "pin": "deepinfra/bf16",
+  "reasoning": "low",
+  "run": 1,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.6362,
+  "macro_f1": 0.6079,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 72793,
+  "completion_tokens": 46438,
+  "reasoning_tokens": 26591,
+  "cost_usd": 0.008002,
+  "cost_per_1000_sentences_usd": 0.0267,
+  "median_latency_s": 2.313,
+  "elapsed_s": 291.8
+}
+              precision    recall  f1-score   support
+
+         LOC       0.75      0.82      0.78       206
+        MISC       0.37      0.24      0.29       177
+         ORG       0.63      0.53      0.58        62
+         PER       0.72      0.85      0.78       139
+
+   micro avg       0.65      0.62      0.64       584
+   macro avg       0.62      0.61      0.61       584
+weighted avg       0.62      0.62      0.61       584
+

@@ -1,0 +1,857 @@
+{
+ "resamples": 2000,
+ "seed": 42,
+ "sections": {
+  "Few-shot against zero-shot, per model (RQ2)": [
+   {
+    "a": "Mistral Large 4 few-shot",
+    "b": "Mistral Large 4 zero-shot",
+    "a_mean": 0.8401,
+    "b_mean": 0.7675,
+    "diff": 0.0726,
+    "ci": [
+     0.0443,
+     0.101
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.0583,
+     0.0895
+    ]
+   },
+   {
+    "a": "Gemma 4 31B few-shot",
+    "b": "Gemma 4 31B zero-shot",
+    "a_mean": 0.8329,
+    "b_mean": 0.7521,
+    "diff": 0.0808,
+    "ci": [
+     0.0553,
+     0.1094
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.0755,
+     0.0871
+    ]
+   },
+   {
+    "a": "Qwen 3.8 27B few-shot",
+    "b": "Qwen 3.8 27B zero-shot",
+    "a_mean": 0.8241,
+    "b_mean": 0.7204,
+    "diff": 0.1037,
+    "ci": [
+     0.074,
+     0.1375
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.1004,
+     0.1067
+    ]
+   },
+   {
+    "a": "DeepSeek V4 Pro few-shot",
+    "b": "DeepSeek V4 Pro zero-shot",
+    "a_mean": 0.8213,
+    "b_mean": 0.6557,
+    "diff": 0.1656,
+    "ci": [
+     0.1267,
+     0.2085
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.1564,
+     0.1827
+    ]
+   },
+   {
+    "a": "gpt-oss 120B few-shot (low)",
+    "b": "gpt-oss 120B zero-shot (low)",
+    "a_mean": 0.7438,
+    "b_mean": 0.7042,
+    "diff": 0.0396,
+    "ci": [
+     0.0106,
+     0.0724
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.0359,
+     0.0439
+    ]
+   },
+   {
+    "a": "gpt-oss 20B few-shot",
+    "b": "gpt-oss 20B zero-shot",
+    "a_mean": 0.6967,
+    "b_mean": 0.6307,
+    "diff": 0.066,
+    "ci": [
+     0.0315,
+     0.1019
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.0464,
+     0.0881
+    ]
+   },
+   {
+    "a": "Mistral Small 3.2 few-shot (pinned)",
+    "b": "Mistral Small 3.2 zero-shot (pinned)",
+    "a_mean": 0.6983,
+    "b_mean": 0.4488,
+    "diff": 0.2495,
+    "ci": [
+     0.2118,
+     0.2869
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.2458,
+     0.252
+    ]
+   },
+   {
+    "a": "Qwen 2.5 72B few-shot (pinned)",
+    "b": "Qwen 2.5 72B zero-shot (pinned)",
+    "a_mean": 0.6661,
+    "b_mean": 0.529,
+    "diff": 0.1372,
+    "ci": [
+     0.0941,
+     0.1809
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.127,
+     0.1512
+    ]
+   },
+   {
+    "a": "Llama 3.1 8B few-shot (pinned)",
+    "b": "Llama 3.1 8B zero-shot (pinned)",
+    "a_mean": 0.3587,
+    "b_mean": 0.1415,
+    "diff": 0.2172,
+    "ci": [
+     0.1831,
+     0.2477
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.2171,
+     0.2174
+    ]
+   }
+  ],
+  "Top four few-shot models, all pairs (RQ1)": [
+   {
+    "a": "Mistral Large 4 few-shot",
+    "b": "Gemma 4 31B few-shot",
+    "a_mean": 0.8401,
+    "b_mean": 0.8329,
+    "diff": 0.0072,
+    "ci": [
+     -0.0115,
+     0.0271
+    ],
+    "significant": false,
+    "pairs_significant": "0/9",
+    "pair_diff_range": [
+     -0.0051,
+     0.0188
+    ]
+   },
+   {
+    "a": "Mistral Large 4 few-shot",
+    "b": "Qwen 3.8 27B few-shot",
+    "a_mean": 0.8401,
+    "b_mean": 0.8241,
+    "diff": 0.016,
+    "ci": [
+     -0.0035,
+     0.0346
+    ],
+    "significant": false,
+    "pairs_significant": "2/9",
+    "pair_diff_range": [
+     0.0078,
+     0.0247
+    ]
+   },
+   {
+    "a": "Mistral Large 4 few-shot",
+    "b": "DeepSeek V4 Pro few-shot",
+    "a_mean": 0.8401,
+    "b_mean": 0.8213,
+    "diff": 0.0188,
+    "ci": [
+     0.001,
+     0.0371
+    ],
+    "significant": true,
+    "pairs_significant": "3/9",
+    "pair_diff_range": [
+     0.0093,
+     0.0275
+    ]
+   },
+   {
+    "a": "Gemma 4 31B few-shot",
+    "b": "Qwen 3.8 27B few-shot",
+    "a_mean": 0.8329,
+    "b_mean": 0.8241,
+    "diff": 0.0088,
+    "ci": [
+     -0.0099,
+     0.0266
+    ],
+    "significant": false,
+    "pairs_significant": "0/9",
+    "pair_diff_range": [
+     0.0034,
+     0.0154
+    ]
+   },
+   {
+    "a": "Gemma 4 31B few-shot",
+    "b": "DeepSeek V4 Pro few-shot",
+    "a_mean": 0.8329,
+    "b_mean": 0.8213,
+    "diff": 0.0117,
+    "ci": [
+     -0.0074,
+     0.0302
+    ],
+    "significant": false,
+    "pairs_significant": "0/9",
+    "pair_diff_range": [
+     0.0049,
+     0.0182
+    ]
+   },
+   {
+    "a": "Qwen 3.8 27B few-shot",
+    "b": "DeepSeek V4 Pro few-shot",
+    "a_mean": 0.8241,
+    "b_mean": 0.8213,
+    "diff": 0.0029,
+    "ci": [
+     -0.0159,
+     0.0223
+    ],
+    "significant": false,
+    "pairs_significant": "0/9",
+    "pair_diff_range": [
+     -0.0011,
+     0.0053
+    ]
+   }
+  ],
+  "Zero-shot leaders": [
+   {
+    "a": "Mistral Large 4 zero-shot",
+    "b": "Gemma 4 31B zero-shot",
+    "a_mean": 0.7675,
+    "b_mean": 0.7521,
+    "diff": 0.0154,
+    "ci": [
+     -0.0116,
+     0.0444
+    ],
+    "significant": false,
+    "pairs_significant": "0/9",
+    "pair_diff_range": [
+     0.0048,
+     0.0237
+    ]
+   },
+   {
+    "a": "Gemma 4 31B zero-shot",
+    "b": "Qwen 3.8 27B zero-shot",
+    "a_mean": 0.7521,
+    "b_mean": 0.7204,
+    "diff": 0.0317,
+    "ci": [
+     0.0026,
+     0.0618
+    ],
+    "significant": true,
+    "pairs_significant": "8/9",
+    "pair_diff_range": [
+     0.0288,
+     0.0346
+    ]
+   }
+  ],
+  "New models against the best earlier model (RQ1)": [
+   {
+    "a": "Mistral Large 4 few-shot",
+    "b": "Hermes 3 405B few-shot (earlier, unpinned)",
+    "a_mean": 0.8401,
+    "b_mean": 0.7731,
+    "diff": 0.067,
+    "ci": [
+     0.0383,
+     0.095
+    ],
+    "significant": true,
+    "pairs_significant": "3/3",
+    "pair_diff_range": [
+     0.0598,
+     0.0742
+    ]
+   },
+   {
+    "a": "Gemma 4 31B few-shot",
+    "b": "Hermes 3 405B few-shot (earlier, unpinned)",
+    "a_mean": 0.8329,
+    "b_mean": 0.7731,
+    "diff": 0.0598,
+    "ci": [
+     0.0296,
+     0.0904
+    ],
+    "significant": true,
+    "pairs_significant": "3/3",
+    "pair_diff_range": [
+     0.0554,
+     0.0649
+    ]
+   },
+   {
+    "a": "Qwen 3.8 27B few-shot",
+    "b": "Hermes 3 405B few-shot (earlier, unpinned)",
+    "a_mean": 0.8241,
+    "b_mean": 0.7731,
+    "diff": 0.051,
+    "ci": [
+     0.0201,
+     0.0827
+    ],
+    "significant": true,
+    "pairs_significant": "3/3",
+    "pair_diff_range": [
+     0.0495,
+     0.052
+    ]
+   },
+   {
+    "a": "DeepSeek V4 Pro few-shot",
+    "b": "Hermes 3 405B few-shot (earlier, unpinned)",
+    "a_mean": 0.8213,
+    "b_mean": 0.7731,
+    "diff": 0.0481,
+    "ci": [
+     0.0186,
+     0.0777
+    ],
+    "significant": true,
+    "pairs_significant": "3/3",
+    "pair_diff_range": [
+     0.0467,
+     0.0505
+    ]
+   },
+   {
+    "a": "gpt-oss 120B few-shot (low)",
+    "b": "Hermes 3 405B few-shot (earlier, unpinned)",
+    "a_mean": 0.7438,
+    "b_mean": 0.7731,
+    "diff": -0.0293,
+    "ci": [
+     -0.0633,
+     0.0036
+    ],
+    "significant": false,
+    "pairs_significant": "0/3",
+    "pair_diff_range": [
+     -0.0312,
+     -0.028
+    ]
+   },
+   {
+    "a": "gpt-oss 20B few-shot",
+    "b": "Hermes 3 405B few-shot (earlier, unpinned)",
+    "a_mean": 0.6967,
+    "b_mean": 0.7731,
+    "diff": -0.0764,
+    "ci": [
+     -0.1141,
+     -0.0411
+    ],
+    "significant": true,
+    "pairs_significant": "3/3",
+    "pair_diff_range": [
+     -0.0856,
+     -0.0703
+    ]
+   }
+  ],
+  "LLMs against fine-tuned XLM-R (RQ2)": [
+   {
+    "a": "Mistral Large 4 few-shot",
+    "b": "XLM-R large (3 seeds)",
+    "a_mean": 0.8401,
+    "b_mean": 0.787,
+    "diff": 0.0531,
+    "ci": [
+     0.0274,
+     0.0799
+    ],
+    "significant": true,
+    "pairs_significant": "6/9",
+    "pair_diff_range": [
+     0.006,
+     0.1062
+    ]
+   },
+   {
+    "a": "Gemma 4 31B few-shot",
+    "b": "XLM-R large (3 seeds)",
+    "a_mean": 0.8329,
+    "b_mean": 0.787,
+    "diff": 0.0459,
+    "ci": [
+     0.019,
+     0.0731
+    ],
+    "significant": true,
+    "pairs_significant": "6/9",
+    "pair_diff_range": [
+     0.0016,
+     0.097
+    ]
+   },
+   {
+    "a": "Qwen 3.8 27B few-shot",
+    "b": "XLM-R large (3 seeds)",
+    "a_mean": 0.8241,
+    "b_mean": 0.787,
+    "diff": 0.0371,
+    "ci": [
+     0.0096,
+     0.0679
+    ],
+    "significant": true,
+    "pairs_significant": "5/9",
+    "pair_diff_range": [
+     -0.0043,
+     0.0841
+    ]
+   },
+   {
+    "a": "DeepSeek V4 Pro few-shot",
+    "b": "XLM-R large (3 seeds)",
+    "a_mean": 0.8213,
+    "b_mean": 0.787,
+    "diff": 0.0342,
+    "ci": [
+     0.0088,
+     0.0616
+    ],
+    "significant": true,
+    "pairs_significant": "4/9",
+    "pair_diff_range": [
+     -0.0071,
+     0.0826
+    ]
+   },
+   {
+    "a": "gpt-oss 120B few-shot (low)",
+    "b": "XLM-R large (3 seeds)",
+    "a_mean": 0.7438,
+    "b_mean": 0.787,
+    "diff": -0.0432,
+    "ci": [
+     -0.0763,
+     -0.0104
+    ],
+    "significant": true,
+    "pairs_significant": "6/9",
+    "pair_diff_range": [
+     -0.0849,
+     0.004
+    ]
+   },
+   {
+    "a": "gpt-oss 120B few-shot (high)",
+    "b": "XLM-R large (3 seeds)",
+    "a_mean": 0.7859,
+    "b_mean": 0.787,
+    "diff": -0.0012,
+    "ci": [
+     -0.033,
+     0.0286
+    ],
+    "significant": false,
+    "pairs_significant": "5/9",
+    "pair_diff_range": [
+     -0.0476,
+     0.0515
+    ]
+   },
+   {
+    "a": "Mistral Large 4 few-shot",
+    "b": "XLM-R base (3 seeds)",
+    "a_mean": 0.8401,
+    "b_mean": 0.7778,
+    "diff": 0.0623,
+    "ci": [
+     0.0354,
+     0.0908
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.0434,
+     0.0781
+    ]
+   },
+   {
+    "a": "Gemma 4 31B few-shot",
+    "b": "XLM-R base (3 seeds)",
+    "a_mean": 0.8329,
+    "b_mean": 0.7778,
+    "diff": 0.0552,
+    "ci": [
+     0.0277,
+     0.0836
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.039,
+     0.0688
+    ]
+   },
+   {
+    "a": "Qwen 3.8 27B few-shot",
+    "b": "XLM-R base (3 seeds)",
+    "a_mean": 0.8241,
+    "b_mean": 0.7778,
+    "diff": 0.0464,
+    "ci": [
+     0.0171,
+     0.0764
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.0331,
+     0.0559
+    ]
+   },
+   {
+    "a": "DeepSeek V4 Pro few-shot",
+    "b": "XLM-R base (3 seeds)",
+    "a_mean": 0.8213,
+    "b_mean": 0.7778,
+    "diff": 0.0435,
+    "ci": [
+     0.0184,
+     0.0712
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.0303,
+     0.0544
+    ]
+   },
+   {
+    "a": "gpt-oss 120B few-shot (low)",
+    "b": "XLM-R base (3 seeds)",
+    "a_mean": 0.7438,
+    "b_mean": 0.7778,
+    "diff": -0.0339,
+    "ci": [
+     -0.0661,
+     -0.0007
+    ],
+    "significant": true,
+    "pairs_significant": "3/9",
+    "pair_diff_range": [
+     -0.0475,
+     -0.0242
+    ]
+   },
+   {
+    "a": "XLM-R large (3 seeds)",
+    "b": "XLM-R base (3 seeds)",
+    "a_mean": 0.787,
+    "b_mean": 0.7778,
+    "diff": 0.0093,
+    "ci": [
+     -0.0123,
+     0.0316
+    ],
+    "significant": false,
+    "pairs_significant": "4/9",
+    "pair_diff_range": [
+     -0.0484,
+     0.0576
+    ]
+   },
+   {
+    "a": "XLM-R base (3 seeds)",
+    "b": "XLM-R base, seed 42 (earlier)",
+    "a_mean": 0.7778,
+    "b_mean": 0.7662,
+    "diff": 0.0115,
+    "ci": [
+     -0.0103,
+     0.034
+    ],
+    "significant": false,
+    "pairs_significant": "0/3",
+    "pair_diff_range": [
+     0.003,
+     0.0233
+    ]
+   }
+  ],
+  "Reasoning effort (RQ3)": [
+   {
+    "a": "gpt-oss 120B few-shot (high)",
+    "b": "gpt-oss 120B few-shot (low)",
+    "a_mean": 0.7859,
+    "b_mean": 0.7438,
+    "diff": 0.0421,
+    "ci": [
+     0.0134,
+     0.0695
+    ],
+    "significant": true,
+    "pairs_significant": "9/9",
+    "pair_diff_range": [
+     0.0342,
+     0.0506
+    ]
+   }
+  ],
+  "Serving precision against deepinfra/bf16 (RQ5)": [
+   {
+    "a": "gpt-oss 120B cerebras/fp16",
+    "b": "gpt-oss 120B few-shot (low)",
+    "a_mean": 0.7318,
+    "b_mean": 0.7438,
+    "diff": -0.012,
+    "ci": [
+     -0.0407,
+     0.0134
+    ],
+    "significant": false,
+    "pairs_significant": "0/9",
+    "pair_diff_range": [
+     -0.0133,
+     -0.0101
+    ]
+   },
+   {
+    "a": "gpt-oss 120B coreweave/fp4",
+    "b": "gpt-oss 120B few-shot (low)",
+    "a_mean": 0.7412,
+    "b_mean": 0.7438,
+    "diff": -0.0026,
+    "ci": [
+     -0.0223,
+     0.016
+    ],
+    "significant": false,
+    "pairs_significant": "0/9",
+    "pair_diff_range": [
+     -0.0108,
+     0.0034
+    ]
+   },
+   {
+    "a": "gpt-oss 120B nebius/fp4",
+    "b": "gpt-oss 120B few-shot (low)",
+    "a_mean": 0.7428,
+    "b_mean": 0.7438,
+    "diff": -0.0011,
+    "ci": [
+     -0.0192,
+     0.0177
+    ],
+    "significant": false,
+    "pairs_significant": "0/9",
+    "pair_diff_range": [
+     -0.0098,
+     0.0127
+    ]
+   },
+   {
+    "a": "gpt-oss 120B venice/int4",
+    "b": "gpt-oss 120B few-shot (low)",
+    "a_mean": 0.7297,
+    "b_mean": 0.7438,
+    "diff": -0.0141,
+    "ci": [
+     -0.0331,
+     0.0042
+    ],
+    "significant": false,
+    "pairs_significant": "0/9",
+    "pair_diff_range": [
+     -0.0251,
+     -0.0065
+    ]
+   }
+  ],
+  "Unpinned against pinned (RQ5)": [
+   {
+    "a": "gpt-oss 120B few-shot unpinned",
+    "b": "gpt-oss 120B few-shot (low)",
+    "a_mean": 0.7424,
+    "b_mean": 0.7438,
+    "diff": -0.0014,
+    "ci": [
+     -0.0198,
+     0.0161
+    ],
+    "significant": false,
+    "pairs_significant": "0/9",
+    "pair_diff_range": [
+     -0.0108,
+     0.0085
+    ]
+   },
+   {
+    "a": "Gemma 4 31B few-shot unpinned",
+    "b": "Gemma 4 31B few-shot",
+    "a_mean": 0.827,
+    "b_mean": 0.8329,
+    "diff": -0.0059,
+    "ci": [
+     -0.0136,
+     0.0019
+    ],
+    "significant": false,
+    "pairs_significant": "1/9",
+    "pair_diff_range": [
+     -0.0139,
+     0.0006
+    ]
+   },
+   {
+    "a": "DeepSeek V4 Pro few-shot unpinned",
+    "b": "DeepSeek V4 Pro few-shot",
+    "a_mean": 0.8191,
+    "b_mean": 0.8213,
+    "diff": -0.0022,
+    "ci": [
+     -0.0085,
+     0.0039
+    ],
+    "significant": false,
+    "pairs_significant": "0/9",
+    "pair_diff_range": [
+     -0.0068,
+     0.002
+    ]
+   }
+  ],
+  "Earlier models: pinned reruns against the earlier unpinned runs": [
+   {
+    "a": "Mistral Small 3.2 few-shot (pinned)",
+    "b": "Mistral Small 3.2 few-shot (earlier, unpinned)",
+    "a_mean": 0.6983,
+    "b_mean": 0.7006,
+    "diff": -0.0023,
+    "ci": [
+     -0.0215,
+     0.0167
+    ],
+    "significant": false,
+    "pairs_significant": "0/3",
+    "pair_diff_range": [
+     -0.0046,
+     -0.0011
+    ]
+   },
+   {
+    "a": "Mistral Small 3.2 zero-shot (pinned)",
+    "b": "Mistral Small 3.2 zero-shot (earlier, unpinned)",
+    "a_mean": 0.4488,
+    "b_mean": 0.4272,
+    "diff": 0.0216,
+    "ci": [
+     -0.0059,
+     0.0555
+    ],
+    "significant": false,
+    "pairs_significant": "0/3",
+    "pair_diff_range": [
+     0.0202,
+     0.023
+    ]
+   },
+   {
+    "a": "Qwen 2.5 72B few-shot (pinned)",
+    "b": "Qwen 2.5 72B few-shot (earlier, unpinned)",
+    "a_mean": 0.6661,
+    "b_mean": 0.665,
+    "diff": 0.0012,
+    "ci": [
+     -0.0138,
+     0.0179
+    ],
+    "significant": false,
+    "pairs_significant": "0/3",
+    "pair_diff_range": [
+     -0.0072,
+     0.0124
+    ]
+   },
+   {
+    "a": "Qwen 2.5 72B zero-shot (pinned)",
+    "b": "Qwen 2.5 72B zero-shot (earlier, unpinned)",
+    "a_mean": 0.529,
+    "b_mean": 0.5445,
+    "diff": -0.0155,
+    "ci": [
+     -0.0414,
+     0.008
+    ],
+    "significant": false,
+    "pairs_significant": "0/3",
+    "pair_diff_range": [
+     -0.0183,
+     -0.0137
+    ]
+   },
+   {
+    "a": "Llama 3.1 8B few-shot (pinned)",
+    "b": "Llama 3.1 8B few-shot (earlier)",
+    "a_mean": 0.3587,
+    "b_mean": 0.377,
+    "diff": -0.0182,
+    "ci": [
+     -0.0519,
+     0.0122
+    ],
+    "significant": false,
+    "pairs_significant": "0/3",
+    "pair_diff_range": [
+     -0.0184,
+     -0.018
+    ]
+   }
+  ]
+ }
+}

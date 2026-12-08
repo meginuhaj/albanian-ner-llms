@@ -1,0 +1,53 @@
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] model=openai/gpt-oss-120b pin=deepinfra/bf16 reasoning=high max_tokens=32000 sentences=300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 25/300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 50/300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 75/300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 100/300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 125/300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 150/300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 175/300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 200/300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 225/300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 250/300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 275/300
+[gptoss120b_fewshot_test_high_deepinfra-bf16_r1] 300/300
+{
+  "tag": "gptoss120b_fewshot_test_high_deepinfra-bf16_r1",
+  "model": "openai/gpt-oss-120b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/bf16",
+  "reasoning": "high",
+  "run": 1,
+  "max_tokens": 32000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7858,
+  "macro_f1": 0.7688,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 3,
+  "json_failures": 1,
+  "truncated": 1,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 272450,
+  "completion_tokens": 379815,
+  "reasoning_tokens": 302749,
+  "cost_usd": 0.073623,
+  "cost_per_1000_sentences_usd": 0.2454,
+  "median_latency_s": 18.222,
+  "elapsed_s": 4906.4
+}
+              precision    recall  f1-score   support
+
+         LOC       0.88      0.86      0.87       206
+        MISC       0.66      0.57      0.61       177
+         ORG       0.75      0.63      0.68        62
+         PER       0.91      0.91      0.91       139
+
+   micro avg       0.81      0.76      0.79       584
+   macro avg       0.80      0.74      0.77       584
+weighted avg       0.81      0.76      0.78       584
+

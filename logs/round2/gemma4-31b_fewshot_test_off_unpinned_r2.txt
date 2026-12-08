@@ -1,0 +1,48 @@
+{
+  "tag": "gemma4-31b_fewshot_test_off_unpinned_r2",
+  "model": "google/gemma-4-31b-it",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "none",
+  "reasoning": "off",
+  "run": 2,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.8291,
+  "macro_f1": 0.8128,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "Friendli": 65,
+    "NextBit": 96,
+    "KT": 58,
+    "DeepInfra": 24,
+    "PrimeIntellect": 17,
+    "Venice": 14,
+    "Parasail": 12,
+    "CoreWeave": 13,
+    "Modal": 1
+  },
+  "prompt_tokens": 306951,
+  "completion_tokens": 11832,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.041195,
+  "cost_per_1000_sentences_usd": 0.1373,
+  "median_latency_s": 0.756,
+  "elapsed_s": 111.4
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.89      0.91      0.90       206
+        MISC       0.74      0.61      0.67       177
+         ORG       0.82      0.68      0.74        62
+         PER       0.91      0.97      0.94       139
+
+   micro avg       0.85      0.81      0.83       584
+   macro avg       0.84      0.79      0.81       584
+weighted avg       0.84      0.81      0.82       584

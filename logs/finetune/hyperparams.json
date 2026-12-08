@@ -1,0 +1,107 @@
+{
+  "gemma4-31b": {
+    "job_id": "ft-9aa3e9b6-1bd9",
+    "model": "google/gemma-4-31B-it",
+    "status": "completed",
+    "n_epochs": 3,
+    "n_checkpoints": 1,
+    "n_evals": 3,
+    "batch_size": 4,
+    "learning_rate": 1e-05,
+    "lr_scheduler": {
+      "lr_scheduler_type": "cosine",
+      "lr_scheduler_args": {
+        "min_lr_ratio": null,
+        "num_cycles": 0.5
+      }
+    },
+    "warmup_ratio": 0.0,
+    "max_grad_norm": 1.0,
+    "weight_decay": 0.0,
+    "training_type": {
+      "lora_alpha": 128,
+      "lora_r": 64,
+      "type": "Lora",
+      "lora_dropout": null,
+      "lora_trainable_modules": "all-linear"
+    },
+    "train_on_inputs": null,
+    "training_method": {
+      "method": "sft",
+      "train_on_inputs": "auto"
+    },
+    "total_price": 4000000000,
+    "token_count": 132514,
+    "epochs_completed": 3
+  },
+  "gptoss120b": {
+    "job_id": "ft-0dc78518-75d5",
+    "model": "openai/gpt-oss-120b",
+    "status": "completed",
+    "n_epochs": 3,
+    "n_checkpoints": 1,
+    "n_evals": 3,
+    "batch_size": 2,
+    "learning_rate": 1e-05,
+    "lr_scheduler": {
+      "lr_scheduler_type": "cosine",
+      "lr_scheduler_args": {
+        "min_lr_ratio": null,
+        "num_cycles": 0.5
+      }
+    },
+    "warmup_ratio": 0.0,
+    "max_grad_norm": 1.0,
+    "weight_decay": 0.0,
+    "training_type": {
+      "lora_alpha": 128,
+      "lora_r": 64,
+      "type": "Lora",
+      "lora_dropout": null,
+      "lora_trainable_modules": "k_proj,o_proj,q_proj,v_proj"
+    },
+    "train_on_inputs": null,
+    "training_method": {
+      "method": "sft",
+      "train_on_inputs": "auto"
+    },
+    "total_price": 6000000000,
+    "token_count": 149868,
+    "epochs_completed": 3
+  },
+  "gptoss20b": {
+    "job_id": "ft-57a9e026-e3b2",
+    "model": "openai/gpt-oss-20b",
+    "status": "completed",
+    "n_epochs": 3,
+    "n_checkpoints": 1,
+    "n_evals": 3,
+    "batch_size": 1,
+    "learning_rate": 1e-05,
+    "lr_scheduler": {
+      "lr_scheduler_type": "cosine",
+      "lr_scheduler_args": {
+        "min_lr_ratio": null,
+        "num_cycles": 0.5
+      }
+    },
+    "warmup_ratio": 0.0,
+    "max_grad_norm": 1.0,
+    "weight_decay": 0.0,
+    "training_type": {
+      "lora_alpha": 128,
+      "lora_r": 64,
+      "type": "Lora",
+      "lora_dropout": null,
+      "lora_trainable_modules": "k_proj,o_proj,q_proj,v_proj"
+    },
+    "train_on_inputs": null,
+    "training_method": {
+      "method": "sft",
+      "train_on_inputs": "auto"
+    },
+    "total_price": 4000000000,
+    "token_count": 149868,
+    "epochs_completed": 3
+  }
+}

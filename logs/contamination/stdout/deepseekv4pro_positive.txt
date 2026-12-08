@@ -1,0 +1,37 @@
+[deepseekv4pro_off_deepinfra-fp8_positive] model=deepseek/deepseek-v4-pro-0813 pin=deepinfra/fp8 reasoning=off requests=116
+[deepseekv4pro_off_deepinfra-fp8_positive] 50/116
+[deepseekv4pro_off_deepinfra-fp8_positive] 100/116
+[deepseekv4pro_off_deepinfra-fp8_positive] 116/116
+{
+  "tag": "deepseekv4pro_off_deepinfra-fp8_positive",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "max_tokens": 300,
+  "temperature": 0,
+  "requests": 116,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 0,
+  "empty_completions": 0,
+  "cells": {
+    "positive/general": {
+      "n": 58,
+      "near_verbatim": 16,
+      "exact": 8,
+      "near_verbatim_rate": 0.2759,
+      "mean_distance": 0.4388,
+      "median_distance": 0.4912
+    },
+    "positive/guided": {
+      "n": 58,
+      "near_verbatim": 15,
+      "exact": 7,
+      "near_verbatim_rate": 0.2586,
+      "mean_distance": 0.407,
+      "median_distance": 0.3895
+    }
+  },
+  "cost_usd": 0.020368,
+  "elapsed_s": 118.5
+}

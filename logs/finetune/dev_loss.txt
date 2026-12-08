@@ -1,0 +1,21 @@
+== gemma4-31b
+2026-12-05T17:02:40Z | TRAINING_START | Training started for model google/gemma-4-31B-it
+2026-12-05T17:04:16Z | EVAL_COMPLETE | Evaluation completed, at step 21 with loss 0.1045
+2026-12-05T17:05:41Z | EVAL_COMPLETE | Evaluation completed, at step 42 with loss 0.0520
+2026-12-05T17:07:07Z | EVAL_COMPLETE | Evaluation completed, at step 63 with loss 0.0480
+2026-12-05T17:08:46Z | TRAINING_COMPLETE | Training completed for google/gemma-4-31B-it
+2026-12-05T17:17:16Z | JOB_COMPLETE | Job finished at 2026-12-05 17:17:16
+== gptoss20b
+2026-12-05T16:58:29Z | TRAINING_START | Training started for model togethercomputer/gpt-oss-20b-bf16
+2026-12-05T17:01:15Z | EVAL_COMPLETE | Evaluation completed, at step 21 with loss 0.2063
+2026-12-05T17:03:33Z | EVAL_COMPLETE | Evaluation completed, at step 42 with loss 0.0822
+2026-12-05T17:05:54Z | EVAL_COMPLETE | Evaluation completed, at step 63 with loss 0.0801
+2026-12-05T17:06:57Z | TRAINING_COMPLETE | Training completed for togethercomputer/gpt-oss-20b-bf16
+2026-12-05T17:09:20Z | JOB_COMPLETE | Job finished at 2026-12-05 17:09:20
+== gptoss120b
+2026-12-05T18:35:14Z | TRAINING_START | Training started for model togethercomputer/gpt-oss-120b-bf16
+2026-12-05T18:44:20Z | EVAL_COMPLETE | Evaluation completed, at step 32 with loss 0.6316
+2026-12-05T18:52:48Z | EVAL_COMPLETE | Evaluation completed, at step 64 with loss 0.6768
+2026-12-05T19:01:13Z | EVAL_COMPLETE | Evaluation completed, at step 96 with loss 0.6616
+2026-12-05T19:06:52Z | TRAINING_COMPLETE | Training completed for togethercomputer/gpt-oss-120b-bf16
+2026-12-05T19:13:39Z | JOB_COMPLETE | Job finished at 2026-12-05 19:13:39

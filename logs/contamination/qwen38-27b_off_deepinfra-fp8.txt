@@ -1,0 +1,49 @@
+{
+  "tag": "qwen38-27b_off_deepinfra-fp8",
+  "model": "qwen/qwen3.8-27b",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "max_tokens": 300,
+  "temperature": 0,
+  "requests": 800,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 0,
+  "empty_completions": 67,
+  "cells": {
+    "albner_test/general": {
+      "n": 300,
+      "near_verbatim": 2,
+      "exact": 2,
+      "near_verbatim_rate": 0.0067,
+      "mean_distance": 0.7845,
+      "median_distance": 0.8108
+    },
+    "albner_test/guided": {
+      "n": 300,
+      "near_verbatim": 2,
+      "exact": 1,
+      "near_verbatim_rate": 0.0067,
+      "mean_distance": 0.819,
+      "median_distance": 0.8261
+    },
+    "control/general": {
+      "n": 100,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.7883,
+      "median_distance": 0.8
+    },
+    "control/guided": {
+      "n": 100,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.8161,
+      "median_distance": 0.8182
+    }
+  },
+  "cost_usd": 0.024691,
+  "elapsed_s": 197.1
+}

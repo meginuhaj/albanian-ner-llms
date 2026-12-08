@@ -1,0 +1,53 @@
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] model=mistralai/mistral-large-4-0 pin=mistral/zdr reasoning=low max_tokens=16000 sentences=300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 25/300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 50/300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 75/300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 100/300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 125/300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 150/300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 175/300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 200/300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 225/300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 250/300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 275/300
+[mistrallarge4_fewshot_test_low_mistral-zdr_r1] 300/300
+{
+  "tag": "mistrallarge4_fewshot_test_low_mistral-zdr_r1",
+  "model": "mistralai/mistral-large-4-0",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "mistral/zdr",
+  "reasoning": "low",
+  "run": 1,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.8329,
+  "macro_f1": 0.8211,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "Mistral": 300
+  },
+  "prompt_tokens": 274479,
+  "completion_tokens": 563406,
+  "reasoning_tokens": 551481,
+  "cost_usd": 1.375288,
+  "cost_per_1000_sentences_usd": 4.5843,
+  "median_latency_s": 14.122,
+  "elapsed_s": 1350.2
+}
+              precision    recall  f1-score   support
+
+         LOC       0.91      0.91      0.91       206
+        MISC       0.71      0.69      0.70       177
+         ORG       0.79      0.73      0.76        62
+         PER       0.90      0.95      0.92       139
+
+   micro avg       0.83      0.83      0.83       584
+   macro avg       0.83      0.82      0.82       584
+weighted avg       0.83      0.83      0.83       584
+

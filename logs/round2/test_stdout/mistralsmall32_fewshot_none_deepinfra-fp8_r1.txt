@@ -1,0 +1,55 @@
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] model=mistralai/mistral-small-3.2-24b-instruct pin=deepinfra/fp8 reasoning=none max_tokens=1000 sentences=300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 25/300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 50/300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 75/300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 100/300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 125/300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 150/300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 175/300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 200/300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 225/300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 250/300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 275/300
+[mistralsmall32_fewshot_test_none_deepinfra-fp8_r1] 300/300
+{
+  "tag": "mistralsmall32_fewshot_test_none_deepinfra-fp8_r1",
+  "model": "mistralai/mistral-small-3.2-24b-instruct",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "none",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.6994,
+  "macro_f1": 0.7014,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 4,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 283007,
+  "completion_tokens": 13748,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.023975,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.0799,
+  "median_latency_s": 1.044,
+  "elapsed_s": 123.8
+}
+              precision    recall  f1-score   support
+
+         LOC       0.84      0.83      0.84       206
+        MISC       0.42      0.60      0.49       177
+         ORG       0.67      0.61      0.64        62
+         PER       0.82      0.85      0.83       139
+
+   micro avg       0.66      0.74      0.70       584
+   macro avg       0.69      0.72      0.70       584
+weighted avg       0.69      0.74      0.71       584
+

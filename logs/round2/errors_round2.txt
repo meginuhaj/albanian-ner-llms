@@ -1,0 +1,36 @@
+Error types, per-type F1 and seen/unseen recall for the AINA 2027 paper.
+Gold entities 584; seen in train/dev 245 (42%), unseen 339. Means over runs/seeds.
+
+System                           F1   corr  type  bound  miss  hall  R seen R unseen    PER   LOC   ORG  MISC
+Mistral Large 4 FS            0.840  487.7  14.3   49.7  32.3  30.0   0.935    0.763  0.926 0.916 0.756 0.708
+Gemma 4 31B FS                0.833  473.7  17.0   47.0  46.3  18.7   0.914    0.736  0.948 0.902 0.739 0.675
+Qwen 3.8 27B FS               0.824  460.0  16.0   50.3  57.7  13.0   0.887    0.716  0.951 0.898 0.704 0.660
+DeepSeek V4 Pro FS            0.821  466.3  14.0   48.7  55.0  24.7   0.907    0.720  0.935 0.914 0.705 0.639
+gpt-oss 120B FS low           0.744  415.7  21.7   67.3  79.3  35.0   0.831    0.625  0.884 0.821 0.720 0.525
+gpt-oss 120B FS high          0.786  442.3  18.3   59.7  63.7  28.7   0.853    0.688  0.901 0.868 0.690 0.620
+gpt-oss 20B FS                0.697  400.0  33.7   80.7  69.7  59.3   0.800    0.602  0.858 0.804 0.679 0.431
+Mistral Large 4 ZS            0.767  443.3  16.0   66.7  58.0  48.0   0.871    0.678  0.905 0.875 0.691 0.533
+Gemma 4 31B ZS                0.752  404.0  24.3   51.3 104.3  14.7   0.781    0.627  0.914 0.881 0.618 0.419
+Mistral Small 3.2 FS          0.698  434.7  24.7   87.0  37.7 124.3   0.886    0.642  0.833 0.842 0.635 0.489
+Qwen 2.5 72B FS               0.666  395.7  17.3  104.0  67.0  92.3   0.759    0.618  0.825 0.734 0.642 0.451
+Llama 3.1 8B FS               0.359  305.3  37.0  169.7  72.0 609.3   0.678    0.411  0.415 0.583 0.174 0.164
+Hermes 3 405B FS (earlier)    0.773  460.0  14.0   75.0  35.0  67.0   0.882    0.720  0.901 0.874 0.717 0.585
+XLM-R large (3 seeds)         0.787  460.3  12.7   66.7  44.3  50.3   0.920    0.693  0.937 0.896 0.586 0.606
+XLM-R base (3 seeds)          0.778  462.3  24.3   64.7  32.7  59.0   0.912    0.705  0.904 0.868 0.616 0.626
+
+MISC entities (177): mean outcomes
+  Mistral Large 4 FS           correct 122.7  wrong type   7.3  wrong boundary  25.0  missed  22.0
+  Gemma 4 31B FS               correct 108.7  wrong type   8.0  wrong boundary  24.0  missed  36.3
+  Qwen 3.8 27B FS              correct 105.3  wrong type   5.0  wrong boundary  26.0  missed  40.7
+  DeepSeek V4 Pro FS           correct 102.7  wrong type   8.0  wrong boundary  26.7  missed  39.7
+  gpt-oss 120B FS low          correct  82.0  wrong type   6.0  wrong boundary  30.7  missed  58.3
+  gpt-oss 120B FS high         correct 101.7  wrong type   8.3  wrong boundary  28.3  missed  38.7
+  gpt-oss 20B FS               correct  72.3  wrong type   8.7  wrong boundary  44.3  missed  51.7
+  Mistral Large 4 ZS           correct  87.0  wrong type  12.0  wrong boundary  34.7  missed  43.3
+  Gemma 4 31B ZS               correct  54.0  wrong type  14.0  wrong boundary  23.7  missed  85.3
+  Mistral Small 3.2 FS         correct 105.3  wrong type   8.7  wrong boundary  43.0  missed  20.0
+  Qwen 2.5 72B FS              correct  76.0  wrong type   9.3  wrong boundary  47.3  missed  44.3
+  Llama 3.1 8B FS              correct  48.0  wrong type  23.0  wrong boundary  64.7  missed  41.3
+  Hermes 3 405B FS (earlier)   correct 110.0  wrong type   3.0  wrong boundary  38.0  missed  26.0
+  XLM-R large (3 seeds)        correct 106.7  wrong type   5.0  wrong boundary  35.3  missed  30.0
+  XLM-R base (3 seeds)         correct 112.0  wrong type   9.3  wrong boundary  31.3  missed  24.3

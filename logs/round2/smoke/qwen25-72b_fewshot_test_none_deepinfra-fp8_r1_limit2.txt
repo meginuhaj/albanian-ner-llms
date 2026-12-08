@@ -1,0 +1,41 @@
+{
+  "tag": "qwen25-72b_fewshot_test_none_deepinfra-fp8_r1_limit2",
+  "model": "qwen/qwen-2.5-72b-instruct",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "none",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 2,
+  "micro_f1": 0.8571,
+  "macro_f1": 0.8889,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "DeepInfra": 2
+  },
+  "prompt_tokens": 1662,
+  "completion_tokens": 81,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.000631,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.3154,
+  "median_latency_s": 1.602,
+  "elapsed_s": 1.6
+}
+
+              precision    recall  f1-score   support
+
+         LOC       1.00      1.00      1.00         1
+        MISC       1.00      1.00      1.00         1
+         PER       0.50      1.00      0.67         1
+
+   micro avg       0.75      1.00      0.86         3
+   macro avg       0.83      1.00      0.89         3
+weighted avg       0.83      1.00      0.89         3

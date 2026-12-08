@@ -1,0 +1,50 @@
+{
+  "tag": "deepseekv4pro_fewshot_test_off_unpinned_r1",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "none",
+  "reasoning": "off",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.8218,
+  "macro_f1": 0.8018,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "CoreWeave": 13,
+    "Baidu": 43,
+    "Relace": 83,
+    "DigitalOcean": 37,
+    "Wafer": 74,
+    "Alibaba": 2,
+    "BaseTen": 22,
+    "Together": 18,
+    "Venice": 1,
+    "Nebius": 5,
+    "Pearl Research": 2
+  },
+  "prompt_tokens": 268046,
+  "completion_tokens": 11001,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.246172,
+  "cost_per_1000_sentences_usd": 0.8206,
+  "median_latency_s": 0.93,
+  "elapsed_s": 122.6
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.88      0.91      0.90       206
+        MISC       0.73      0.60      0.66       177
+         ORG       0.80      0.65      0.71        62
+         PER       0.91      0.96      0.94       139
+
+   micro avg       0.84      0.80      0.82       584
+   macro avg       0.83      0.78      0.80       584
+weighted avg       0.83      0.80      0.81       584

@@ -1,0 +1,46 @@
+{
+  "tag": "gptoss120b_fewshot_test_low_unpinned_r2",
+  "model": "openai/gpt-oss-120b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "none",
+  "reasoning": "low",
+  "run": 2,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7343,
+  "macro_f1": 0.7204,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "Amazon Bedrock": 38,
+    "Google": 111,
+    "Crusoe": 95,
+    "BaseTen": 42,
+    "SambaNova": 4,
+    "AkashML": 9,
+    "Nebius": 1
+  },
+  "prompt_tokens": 276401,
+  "completion_tokens": 35981,
+  "reasoning_tokens": 15147,
+  "cost_usd": 0.037086,
+  "cost_per_1000_sentences_usd": 0.1236,
+  "median_latency_s": 1.054,
+  "elapsed_s": 126.5
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.82      0.84      0.83       206
+        MISC       0.60      0.45      0.52       177
+         ORG       0.76      0.61      0.68        62
+         PER       0.86      0.85      0.86       139
+
+   micro avg       0.77      0.70      0.73       584
+   macro avg       0.76      0.69      0.72       584
+weighted avg       0.76      0.70      0.73       584

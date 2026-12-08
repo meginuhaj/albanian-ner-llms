@@ -1,0 +1,10 @@
+[mistrallarge4_zeroshot_test_low_mistral-zdr_r2] model=mistralai/mistral-large-4-0 pin=mistral/zdr reasoning=low max_tokens=16000 sentences=300
+[mistrallarge4_zeroshot_test_low_mistral-zdr_r2] 25/300
+[mistrallarge4_zeroshot_test_low_mistral-zdr_r2] 50/300
+[mistrallarge4_zeroshot_test_low_mistral-zdr_r2] 75/300
+[mistrallarge4_zeroshot_test_low_mistral-zdr_r2] 100/300
+[mistrallarge4_zeroshot_test_low_mistral-zdr_r2] 125/300
+[mistrallarge4_zeroshot_test_low_mistral-zdr_r2] 150/300
+[mistrallarge4_zeroshot_test_low_mistral-zdr_r2] 175/300
+[mistrallarge4_zeroshot_test_low_mistral-zdr_r2] 200/300
+[mistrallarge4_zeroshot_test_low_mistral-zdr_r2] 225/300

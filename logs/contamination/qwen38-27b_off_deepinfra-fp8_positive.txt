@@ -1,0 +1,33 @@
+{
+  "tag": "qwen38-27b_off_deepinfra-fp8_positive",
+  "model": "qwen/qwen3.8-27b",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "max_tokens": 300,
+  "temperature": 0,
+  "requests": 116,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 0,
+  "empty_completions": 0,
+  "cells": {
+    "positive/general": {
+      "n": 58,
+      "near_verbatim": 2,
+      "exact": 0,
+      "near_verbatim_rate": 0.0345,
+      "mean_distance": 0.7475,
+      "median_distance": 0.7778
+    },
+    "positive/guided": {
+      "n": 58,
+      "near_verbatim": 1,
+      "exact": 0,
+      "near_verbatim_rate": 0.0172,
+      "mean_distance": 0.7749,
+      "median_distance": 0.8036
+    }
+  },
+  "cost_usd": 0.003771,
+  "elapsed_s": 112.6
+}

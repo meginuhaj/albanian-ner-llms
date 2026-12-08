@@ -1,0 +1,40 @@
+{
+  "tag": "gptoss120b_fewshot_test_low_cerebras-fp16_r2",
+  "model": "openai/gpt-oss-120b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "cerebras/fp16",
+  "reasoning": "low",
+  "run": 2,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7318,
+  "macro_f1": 0.7167,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "Cerebras": 300
+  },
+  "prompt_tokens": 276350,
+  "completion_tokens": 42238,
+  "reasoning_tokens": 29440,
+  "cost_usd": 0.128401,
+  "cost_per_1000_sentences_usd": 0.428,
+  "median_latency_s": 0.563,
+  "elapsed_s": 77.6
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.82      0.83      0.83       206
+        MISC       0.59      0.46      0.52       177
+         ORG       0.73      0.61      0.67        62
+         PER       0.84      0.87      0.86       139
+
+   micro avg       0.76      0.71      0.73       584
+   macro avg       0.75      0.69      0.72       584
+weighted avg       0.75      0.71      0.72       584

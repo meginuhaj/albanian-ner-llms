@@ -1,0 +1,42 @@
+{
+  "tag": "llama31-8b_fewshot_test_none_deepinfra-fp8_r2",
+  "model": "meta-llama/llama-3.1-8b-instruct",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "none",
+  "run": 2,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.3586,
+  "macro_f1": 0.3341,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 2,
+  "truncated": 2,
+  "backend_error_replies": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 264612,
+  "completion_tokens": 24419,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.006269,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.0209,
+  "median_latency_s": 0.788,
+  "elapsed_s": 101.4
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.47      0.76      0.58       206
+        MISC       0.12      0.27      0.16       177
+         ORG       0.14      0.23      0.18        62
+         PER       0.31      0.62      0.42       139
+
+   micro avg       0.27      0.52      0.36       584
+   macro avg       0.26      0.47      0.33       584
+weighted avg       0.29      0.52      0.37       584

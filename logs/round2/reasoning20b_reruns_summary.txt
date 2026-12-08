@@ -1,0 +1,5 @@
+gpt-oss-20b few-shot, high reasoning, pinned deepinfra/bf16; reruns of 6 Dec, one after another (reasoning20b_rerun.sh). Latency: median over the run's answers.
+2026-12-06 17:30  run 1: micro F1 0.6581  macro F1 0.6439  complete True  api_errors 0  truncated 46  invalid JSON 46  cost $0.2861 ($0.954/1000)  median latency 7.0s  reasoning tokens 1,590,913  elapsed 80 min
+2026-12-06 18:33  run 2: micro F1 0.6716  macro F1 0.6634  complete True  api_errors 0  truncated 28  invalid JSON 28  cost $0.2221 ($0.740/1000)  median latency 6.3s  reasoning tokens 1,194,607  elapsed 64 min
+2026-12-06 20:01  run 3: micro F1 0.6436  macro F1 0.6427  complete False  api_errors 2  truncated 40  invalid JSON 40  cost $0.2778 ($0.932/1000)  median latency 7.1s  reasoning tokens 1,530,933  elapsed 88 min
+2026-12-07 02:32  run 3: micro F1 0.6627  macro F1 0.6444  complete True  api_errors 0  truncated 40  invalid JSON 40  cost $0.2675 ($0.892/1000)  median latency 7.3s  reasoning tokens 1,477,365  elapsed 115 min

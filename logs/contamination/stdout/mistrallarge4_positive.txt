@@ -1,0 +1,37 @@
+[mistrallarge4_low_mistral-zdr_positive] model=mistralai/mistral-large-4-0 pin=mistral/zdr reasoning=low requests=116
+[mistrallarge4_low_mistral-zdr_positive] 50/116
+[mistrallarge4_low_mistral-zdr_positive] 100/116
+[mistrallarge4_low_mistral-zdr_positive] 116/116
+{
+  "tag": "mistrallarge4_low_mistral-zdr_positive",
+  "model": "mistralai/mistral-large-4-0",
+  "pin": "mistral/zdr",
+  "reasoning": "low",
+  "max_tokens": 16000,
+  "temperature": 0,
+  "requests": 116,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 4,
+  "empty_completions": 4,
+  "cells": {
+    "positive/general": {
+      "n": 58,
+      "near_verbatim": 8,
+      "exact": 4,
+      "near_verbatim_rate": 0.1379,
+      "mean_distance": 0.5084,
+      "median_distance": 0.4737
+    },
+    "positive/guided": {
+      "n": 58,
+      "near_verbatim": 6,
+      "exact": 2,
+      "near_verbatim_rate": 0.1034,
+      "mean_distance": 0.6094,
+      "median_distance": 0.7449
+    }
+  },
+  "cost_usd": 0.562332,
+  "elapsed_s": 1361.9
+}

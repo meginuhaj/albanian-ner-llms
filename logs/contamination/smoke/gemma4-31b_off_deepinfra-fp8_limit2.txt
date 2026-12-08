@@ -1,0 +1,49 @@
+{
+  "tag": "gemma4-31b_off_deepinfra-fp8_limit2",
+  "model": "google/gemma-4-31b-it",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "max_tokens": 300,
+  "temperature": 0,
+  "requests": 8,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 0,
+  "empty_completions": 0,
+  "cells": {
+    "albner_test/general": {
+      "n": 2,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.746,
+      "median_distance": 0.75
+    },
+    "albner_test/guided": {
+      "n": 2,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.75,
+      "median_distance": 0.75
+    },
+    "control/general": {
+      "n": 2,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.8695,
+      "median_distance": 0.9091
+    },
+    "control/guided": {
+      "n": 2,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.8347,
+      "median_distance": 0.8511
+    }
+  },
+  "cost_usd": 0.000194,
+  "elapsed_s": 6.3
+}

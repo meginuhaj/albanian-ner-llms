@@ -1,0 +1,39 @@
+{
+  "tag": "deepseekv4pro_zeroshot_test_off_deepinfra-fp8_r3",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "mode": "zeroshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "run": 3,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.6409,
+  "macro_f1": 0.5971,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 2,
+  "truncated": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 57548,
+  "completion_tokens": 8993,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.099046,
+  "cost_per_1000_sentences_usd": 0.3302,
+  "median_latency_s": 0.938,
+  "elapsed_s": 84.9
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.87      0.82      0.85       206
+        MISC       0.37      0.15      0.21       177
+         ORG       0.78      0.45      0.57        62
+         PER       0.80      0.73      0.76       139
+
+   micro avg       0.76      0.55      0.64       584
+   macro avg       0.70      0.54      0.60       584
+weighted avg       0.69      0.55      0.60       584

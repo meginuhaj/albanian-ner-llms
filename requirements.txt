@@ -1,0 +1,11 @@
+openai==3.11.0
+python-dotenv==1.2.3
+seqeval==1.2.2
+gliner==0.2.29
+torch==2.14.0
+protobuf==7.36.1
+transformers==5.16.1
+datasets==5.0.1
+accelerate==1.15.0
+sentence-transformers==6.0.1
+matplotlib

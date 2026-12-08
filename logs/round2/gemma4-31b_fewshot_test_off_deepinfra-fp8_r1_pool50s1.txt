@@ -1,0 +1,96 @@
+{
+  "tag": "gemma4-31b_fewshot_test_off_deepinfra-fp8_r1_pool50s1",
+  "model": "google/gemma-4-31b-it",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.8115,
+  "macro_f1": 0.7981,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 307593,
+  "completion_tokens": 11561,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.066143,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.2205,
+  "median_latency_s": 1.367,
+  "elapsed_s": 121.9,
+  "pool": 50,
+  "pool_seed": 1,
+  "pool_ids": [
+    1,
+    4,
+    11,
+    13,
+    14,
+    15,
+    32,
+    48,
+    52,
+    60,
+    68,
+    107,
+    110,
+    117,
+    130,
+    136,
+    162,
+    194,
+    195,
+    199,
+    216,
+    221,
+    228,
+    230,
+    241,
+    249,
+    253,
+    277,
+    291,
+    302,
+    311,
+    332,
+    333,
+    351,
+    356,
+    369,
+    389,
+    390,
+    391,
+    392,
+    403,
+    410,
+    427,
+    433,
+    451,
+    457,
+    461,
+    480,
+    483,
+    496
+  ]
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.89      0.92      0.90       206
+        MISC       0.70      0.50      0.58       177
+         ORG       0.93      0.66      0.77        62
+         PER       0.91      0.96      0.93       139
+
+   micro avg       0.85      0.77      0.81       584
+   macro avg       0.86      0.76      0.80       584
+weighted avg       0.84      0.77      0.80       584

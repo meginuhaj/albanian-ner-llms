@@ -1,0 +1,64 @@
+{
+  "endpoint": {
+    "id": "ep_Chj4ePxj7RLaKyvJFjUrS",
+    "createdAt": "2026-12-05T18:37:05.709379Z",
+    "deployments": [],
+    "endpointType": "ENDPOINT_TYPE_DEDICATED",
+    "etag": "1",
+    "name": "alexthomo/albner-gptoss20b-base",
+    "projectId": "proj_CPqaHXxuyd7moMawsXGfv",
+    "trafficSplit": [],
+    "updatedAt": "2026-12-05T18:37:05.709379Z",
+    "visibility": "VISIBILITY_PRIVATE",
+    "inputModalities": [],
+    "outputModalities": [],
+    "features": []
+  },
+  "deployment": {
+    "id": "dep_Chj4eQXxWkqudByaR93MV",
+    "autoscaling": {
+      "maxReplicas": 1,
+      "minReplicas": 1,
+      "scalingMetrics": [
+        {
+          "name": "inflight_requests",
+          "type": "METRIC_TARGET_TYPE_AVERAGE_VALUE",
+          "target": 8
+        }
+      ]
+    },
+    "config": "projects/proj_CbGpV7sJnPRceWzWAUM12/configs/cr_ChQYXvPovxRPdMTGMjjzs",
+    "configId": "cr_ChQYXvPovxRPdMTGMjjzs",
+    "createdAt": "2026-12-05T18:37:05.843546Z",
+    "endpointId": "ep_Chj4ePxj7RLaKyvJFjUrS",
+    "etag": "1",
+    "hardware": "1xnvidia-h100-80gb",
+    "model": "projects/proj_CbGpV7sJnPRceWzWAUM12/models/ml_CbJ9yCnij7A47b1xkpioB/revisions/rv_CbJ9yNrws93VQrZum1fTE",
+    "modelId": "ml_CbJ9yCnij7A47b1xkpioB",
+    "modelRevisionId": "rv_CbJ9yNrws93VQrZum1fTE",
+    "name": "alexthomo/albner-gptoss20b-base/openai-gpt-oss-20b-MXFP4-f7c0bf32",
+    "projectId": "proj_CPqaHXxuyd7moMawsXGfv",
+    "status": {
+      "message": "Scheduling replicas",
+      "state": "DEPLOYMENT_STATE_PROVISIONING",
+      "details": {
+        "region": []
+      }
+    },
+    "trafficMode": "TRAFFIC_MODE_LIVE",
+    "updatedAt": "2026-12-05T18:37:05.843546Z",
+    "desiredReplicas": 1,
+    "inactiveTimeout": 30,
+    "maxConcurrentRequestsPerReplica": "37",
+    "rolloutEligibility": {
+      "source": {
+        "eligible": false,
+        "reason": "the deployment is in state PROVISIONING; it must be READY, or SCALING with at least one ready replica, to roll out from"
+      },
+      "target": {
+        "eligible": false,
+        "reason": "the deployment is in state PROVISIONING; it must be READY, STOPPED or SCALING to roll out to"
+      }
+    }
+  }
+}

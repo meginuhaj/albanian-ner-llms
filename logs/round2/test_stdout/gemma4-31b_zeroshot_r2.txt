@@ -1,0 +1,52 @@
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] model=google/gemma-4-31b-it pin=deepinfra/fp8 reasoning=off max_tokens=1000 sentences=300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 25/300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 50/300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 75/300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 100/300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 125/300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 150/300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 175/300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 200/300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 225/300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 250/300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 275/300
+[gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2] 300/300
+{
+  "tag": "gemma4-31b_zeroshot_test_off_deepinfra-fp8_r2",
+  "model": "google/gemma-4-31b-it",
+  "mode": "zeroshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "run": 2,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7523,
+  "macro_f1": 0.7085,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 67742,
+  "completion_tokens": 11420,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.018281,
+  "cost_per_1000_sentences_usd": 0.0609,
+  "median_latency_s": 1.202,
+  "elapsed_s": 123.6
+}
+              precision    recall  f1-score   support
+
+         LOC       0.86      0.90      0.88       206
+        MISC       0.67      0.31      0.42       177
+         ORG       0.71      0.55      0.62        62
+         PER       0.89      0.94      0.92       139
+
+   micro avg       0.82      0.69      0.75       584
+   macro avg       0.78      0.67      0.71       584
+weighted avg       0.79      0.69      0.72       584
+

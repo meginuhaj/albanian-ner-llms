@@ -1,0 +1,66 @@
+[qwen38-27b_off_deepinfra-fp8] model=qwen/qwen3.8-27b pin=deepinfra/fp8 reasoning=off requests=800
+[qwen38-27b_off_deepinfra-fp8] 50/800
+[qwen38-27b_off_deepinfra-fp8] 100/800
+[qwen38-27b_off_deepinfra-fp8] 150/800
+[qwen38-27b_off_deepinfra-fp8] 200/800
+[qwen38-27b_off_deepinfra-fp8] 250/800
+[qwen38-27b_off_deepinfra-fp8] 300/800
+[qwen38-27b_off_deepinfra-fp8] 350/800
+[qwen38-27b_off_deepinfra-fp8] 400/800
+[qwen38-27b_off_deepinfra-fp8] 450/800
+[qwen38-27b_off_deepinfra-fp8] 500/800
+[qwen38-27b_off_deepinfra-fp8] 550/800
+[qwen38-27b_off_deepinfra-fp8] 600/800
+[qwen38-27b_off_deepinfra-fp8] 650/800
+[qwen38-27b_off_deepinfra-fp8] 700/800
+[qwen38-27b_off_deepinfra-fp8] 750/800
+[qwen38-27b_off_deepinfra-fp8] 800/800
+{
+  "tag": "qwen38-27b_off_deepinfra-fp8",
+  "model": "qwen/qwen3.8-27b",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "max_tokens": 300,
+  "temperature": 0,
+  "requests": 800,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 0,
+  "empty_completions": 67,
+  "cells": {
+    "albner_test/general": {
+      "n": 300,
+      "near_verbatim": 2,
+      "exact": 2,
+      "near_verbatim_rate": 0.0067,
+      "mean_distance": 0.7845,
+      "median_distance": 0.8108
+    },
+    "albner_test/guided": {
+      "n": 300,
+      "near_verbatim": 2,
+      "exact": 1,
+      "near_verbatim_rate": 0.0067,
+      "mean_distance": 0.819,
+      "median_distance": 0.8261
+    },
+    "control/general": {
+      "n": 100,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.7883,
+      "median_distance": 0.8
+    },
+    "control/guided": {
+      "n": 100,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.8161,
+      "median_distance": 0.8182
+    }
+  },
+  "cost_usd": 0.024691,
+  "elapsed_s": 197.1
+}

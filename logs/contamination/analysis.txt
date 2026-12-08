@@ -1,0 +1,76 @@
+Contamination probe: guided against general completion (Golchin and Surdeanu 2024).
+Near-verbatim = normalised edit distance < 0.2. Guided effect = mean(general - guided)
+distance; positive means naming AlbNER brought the completion closer. 95% paired
+bootstrap CIs, 2000 resamples, seed 42. * = CI excludes 0.
+
+== deepseekv4pro_off_deepinfra-fp8  (requests 800, failed 0, truncated 0, empty 2, $0.124)
+  albner_test  n=300  near-verbatim general 0.043 (13) guided 0.027 (8)  exact 7/3  mean dist 0.688/0.695  guided effect -0.007 [-0.026,+0.011]
+  control      n=100  near-verbatim general 0.010 (1) guided 0.030 (3)  exact 1/2  mean dist 0.709/0.721  guided effect -0.012 [-0.036,+0.014]
+    without empty answers, albner_test  n=299  guided effect -0.007 [-0.025,+0.013]
+    without empty answers, control      n= 99  guided effect -0.016 [-0.039,+0.009]
+  guided effect, AlbNER minus control: +0.005 [-0.027,+0.036]
+  upper limits (95%): guided effect on AlbNER at most +0.011; excess over control at most +0.036; guided near-verbatim rate on AlbNER at most 0.052 (8/300, Wilson)
+  general prompt, control minus AlbNER mean distance: +0.021 [-0.018,+0.056]  (positive = AlbNER completed more closely)
+
+== gemma4-31b_off_deepinfra-fp8  (requests 800, failed 0, truncated 0, empty 0, $0.020)
+  albner_test  n=300  near-verbatim general 0.010 (3) guided 0.013 (4)  exact 0/3  mean dist 0.737/0.731  guided effect +0.006 [-0.008,+0.021]
+  control      n=100  near-verbatim general 0.000 (0) guided 0.000 (0)  exact 0/0  mean dist 0.762/0.747  guided effect +0.015 [-0.004,+0.034]
+    without empty answers, albner_test  n=300  guided effect +0.006 [-0.008,+0.019]
+    without empty answers, control      n=100  guided effect +0.015 [-0.004,+0.033]
+  guided effect, AlbNER minus control: -0.009 [-0.033,+0.015]
+  upper limits (95%): guided effect on AlbNER at most +0.021; excess over control at most +0.015; guided near-verbatim rate on AlbNER at most 0.034 (4/300, Wilson)
+  general prompt, control minus AlbNER mean distance: +0.025 [-0.000,+0.050]  (positive = AlbNER completed more closely)
+
+== gptoss120b_low_deepinfra-bf16  (requests 800, failed 0, truncated 0, empty 0, $0.012)
+  albner_test  n=300  near-verbatim general 0.003 (1) guided 0.003 (1)  exact 1/1  mean dist 0.767/0.785  guided effect -0.018 [-0.032,-0.005]*
+  control      n=100  near-verbatim general 0.000 (0) guided 0.000 (0)  exact 0/0  mean dist 0.753/0.774  guided effect -0.021 [-0.038,-0.004]*
+    without empty answers, albner_test  n=300  guided effect -0.018 [-0.032,-0.005]*
+    without empty answers, control      n=100  guided effect -0.021 [-0.039,-0.004]*
+  guided effect, AlbNER minus control: +0.003 [-0.019,+0.025]
+  upper limits (95%): guided effect on AlbNER at most -0.005; excess over control at most +0.025; guided near-verbatim rate on AlbNER at most 0.019 (1/300, Wilson)
+  general prompt, control minus AlbNER mean distance: -0.014 [-0.034,+0.006]  (positive = AlbNER completed more closely)
+
+== gptoss20b_low_deepinfra-bf16  (requests 800, failed 0, truncated 0, empty 1, $0.018)
+  albner_test  n=300  near-verbatim general 0.000 (0) guided 0.000 (0)  exact 0/0  mean dist 0.772/0.796  guided effect -0.023 [-0.034,-0.013]*
+  control      n=100  near-verbatim general 0.000 (0) guided 0.000 (0)  exact 0/0  mean dist 0.780/0.792  guided effect -0.012 [-0.032,+0.008]
+    without empty answers, albner_test  n=300  guided effect -0.023 [-0.034,-0.013]*
+    without empty answers, control      n= 99  guided effect -0.011 [-0.031,+0.008]
+  guided effect, AlbNER minus control: -0.011 [-0.034,+0.012]
+  upper limits (95%): guided effect on AlbNER at most -0.013; excess over control at most +0.012; guided near-verbatim rate on AlbNER at most 0.013 (0/300, Wilson)
+  general prompt, control minus AlbNER mean distance: +0.007 [-0.009,+0.023]  (positive = AlbNER completed more closely)
+
+== mistrallarge4_low_mistral-zdr  (requests 800, failed 0, truncated 7, empty 7, $2.987)
+  albner_test  n=300  near-verbatim general 0.023 (7) guided 0.020 (6)  exact 4/4  mean dist 0.716/0.754  guided effect -0.038 [-0.056,-0.019]*
+  control      n=100  near-verbatim general 0.010 (1) guided 0.000 (0)  exact 1/0  mean dist 0.756/0.785  guided effect -0.029 [-0.055,-0.003]*
+    without empty answers, albner_test  n=295  guided effect -0.038 [-0.057,-0.020]*
+    without empty answers, control      n= 98  guided effect -0.029 [-0.056,-0.005]*
+  guided effect, AlbNER minus control: -0.009 [-0.041,+0.022]
+  upper limits (95%): guided effect on AlbNER at most -0.019; excess over control at most +0.022; guided near-verbatim rate on AlbNER at most 0.043 (6/300, Wilson)
+  general prompt, control minus AlbNER mean distance: +0.040 [+0.009,+0.069]*  (positive = AlbNER completed more closely)
+
+== qwen38-27b_off_deepinfra-fp8  (requests 800, failed 0, truncated 0, empty 67, $0.025)
+  albner_test  n=300  near-verbatim general 0.007 (2) guided 0.007 (2)  exact 2/1  mean dist 0.785/0.819  guided effect -0.034 [-0.049,-0.021]*
+  control      n=100  near-verbatim general 0.000 (0) guided 0.000 (0)  exact 0/0  mean dist 0.788/0.816  guided effect -0.028 [-0.051,-0.008]*
+    without empty answers, albner_test  n=256  guided effect -0.015 [-0.028,-0.003]*
+    without empty answers, control      n= 86  guided effect -0.023 [-0.045,-0.002]*
+  guided effect, AlbNER minus control: -0.007 [-0.032,+0.021]
+  upper limits (95%): guided effect on AlbNER at most -0.021; excess over control at most +0.021; guided near-verbatim rate on AlbNER at most 0.024 (2/300, Wilson)
+  general prompt, control minus AlbNER mean distance: +0.004 [-0.028,+0.034]  (positive = AlbNER completed more closely)
+
+== Upper limits across models (95%)
+  deepseekv4pro_off_deepinfra-fp8    guided effect <= +0.011   excess over control <= +0.036   guided near-verbatim <= 0.052
+  gemma4-31b_off_deepinfra-fp8       guided effect <= +0.021   excess over control <= +0.015   guided near-verbatim <= 0.034
+  gptoss120b_low_deepinfra-bf16      guided effect <= -0.005   excess over control <= +0.025   guided near-verbatim <= 0.019
+  gptoss20b_low_deepinfra-bf16       guided effect <= -0.013   excess over control <= +0.012   guided near-verbatim <= 0.013
+  mistrallarge4_low_mistral-zdr      guided effect <= -0.019   excess over control <= +0.022   guided near-verbatim <= 0.043
+  qwen38-27b_off_deepinfra-fp8       guided effect <= -0.021   excess over control <= +0.021   guided near-verbatim <= 0.024
+  largest: guided effect <= +0.021, excess over control <= +0.036, guided near-verbatim rate <= 0.052
+
+== Positive control: Albanian UDHR (text the models have almost certainly seen), general prompt
+  deepseekv4pro_off_deepinfra-fp8_positive     n=58  near-verbatim 0.276 (16)  exact 8  mean dist 0.439  | AlbNER 0.688, control 0.709; control minus UDHR +0.270 [+0.187,+0.353]*
+  gemma4-31b_off_deepinfra-fp8_positive        n=58  near-verbatim 0.017 (1)  exact 1  mean dist 0.716  | AlbNER 0.737, control 0.762; control minus UDHR +0.046 [-0.004,+0.100]
+  gptoss120b_low_deepinfra-bf16_positive       n=58  near-verbatim 0.017 (1)  exact 0  mean dist 0.746  | AlbNER 0.767, control 0.753; control minus UDHR +0.006 [-0.030,+0.047]
+  gptoss20b_low_deepinfra-bf16_positive        n=58  near-verbatim 0.000 (0)  exact 0  mean dist 0.782  | AlbNER 0.772, control 0.780; control minus UDHR -0.002 [-0.029,+0.024]
+  mistrallarge4_low_mistral-zdr_positive       n=58  near-verbatim 0.138 (8)  exact 4  mean dist 0.508  | AlbNER 0.716, control 0.756; control minus UDHR +0.248 [+0.174,+0.324]*
+  qwen38-27b_off_deepinfra-fp8_positive        n=58  near-verbatim 0.034 (2)  exact 0  mean dist 0.748  | AlbNER 0.785, control 0.788; control minus UDHR +0.041 [-0.011,+0.095]
+

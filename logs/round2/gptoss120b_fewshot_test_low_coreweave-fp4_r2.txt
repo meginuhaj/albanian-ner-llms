@@ -1,0 +1,40 @@
+{
+  "tag": "gptoss120b_fewshot_test_low_coreweave-fp4_r2",
+  "model": "openai/gpt-oss-120b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "coreweave/fp4",
+  "reasoning": "low",
+  "run": 2,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7343,
+  "macro_f1": 0.7248,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "CoreWeave": 300
+  },
+  "prompt_tokens": 276350,
+  "completion_tokens": 36979,
+  "reasoning_tokens": 25991,
+  "cost_usd": 0.014577,
+  "cost_per_1000_sentences_usd": 0.0486,
+  "median_latency_s": 2.332,
+  "elapsed_s": 262.8
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.81      0.83      0.82       206
+        MISC       0.59      0.45      0.51       177
+         ORG       0.78      0.63      0.70        62
+         PER       0.88      0.86      0.87       139
+
+   micro avg       0.77      0.70      0.73       584
+   macro avg       0.77      0.69      0.72       584
+weighted avg       0.76      0.70      0.73       584

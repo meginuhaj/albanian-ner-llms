@@ -1,0 +1,71 @@
+{
+  "tag": "qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s1",
+  "model": "qwen/qwen3.8-27b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7799,
+  "macro_f1": 0.7596,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 260652,
+  "completion_tokens": 10171,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.058168,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.1939,
+  "median_latency_s": 1.32,
+  "elapsed_s": 87.7,
+  "pool": 25,
+  "pool_seed": 1,
+  "pool_ids": [
+    14,
+    32,
+    48,
+    60,
+    68,
+    107,
+    130,
+    194,
+    199,
+    221,
+    230,
+    241,
+    249,
+    253,
+    291,
+    311,
+    333,
+    389,
+    390,
+    391,
+    403,
+    410,
+    427,
+    433,
+    457
+  ]
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.88      0.89      0.88       206
+        MISC       0.68      0.40      0.51       177
+         ORG       0.93      0.60      0.73        62
+         PER       0.94      0.91      0.92       139
+
+   micro avg       0.86      0.72      0.78       584
+   macro avg       0.86      0.70      0.76       584
+weighted avg       0.84      0.72      0.76       584

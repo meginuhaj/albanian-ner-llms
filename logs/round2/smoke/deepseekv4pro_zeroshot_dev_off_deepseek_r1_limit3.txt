@@ -1,0 +1,37 @@
+{
+  "tag": "deepseekv4pro_zeroshot_dev_off_deepseek_r1_limit3",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "mode": "zeroshot",
+  "split": "dev",
+  "pin": "deepseek",
+  "reasoning": "off",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 3,
+  "micro_f1": 0.0,
+  "macro_f1": 0.0,
+  "api_errors": 3,
+  "retried_requests": 3,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {},
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "reasoning_tokens": 0,
+  "cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.0,
+  "median_latency_s": null,
+  "elapsed_s": 14.8
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.00      0.00      0.00         1
+        MISC       0.00      0.00      0.00         1
+         ORG       0.00      0.00      0.00         1
+         PER       0.00      0.00      0.00         1
+
+   micro avg       0.00      0.00      0.00         4
+   macro avg       0.00      0.00      0.00         4
+weighted avg       0.00      0.00      0.00         4

@@ -1,0 +1,159 @@
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] model=qwen/qwen3.8-27b pin=deepinfra/fp8 reasoning=off max_tokens=1000 sentences=300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 25/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 50/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 75/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 100/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 125/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 150/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 175/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 200/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 225/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 250/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 275/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2] 300/300
+{
+  "tag": "qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool100s2",
+  "model": "qwen/qwen3.8-27b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.8043,
+  "macro_f1": 0.7875,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 292104,
+  "completion_tokens": 10999,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.064439,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.2148,
+  "median_latency_s": 1.268,
+  "elapsed_s": 95.0,
+  "pool": 100,
+  "pool_seed": 2,
+  "pool_ids": [
+    12,
+    14,
+    18,
+    28,
+    43,
+    46,
+    69,
+    81,
+    82,
+    84,
+    86,
+    88,
+    90,
+    93,
+    108,
+    118,
+    120,
+    127,
+    128,
+    137,
+    142,
+    157,
+    163,
+    166,
+    179,
+    181,
+    184,
+    185,
+    186,
+    190,
+    194,
+    201,
+    204,
+    212,
+    216,
+    220,
+    227,
+    228,
+    232,
+    233,
+    236,
+    238,
+    250,
+    255,
+    256,
+    257,
+    260,
+    261,
+    263,
+    268,
+    269,
+    271,
+    278,
+    285,
+    286,
+    290,
+    297,
+    303,
+    310,
+    326,
+    335,
+    338,
+    342,
+    345,
+    348,
+    366,
+    370,
+    371,
+    376,
+    378,
+    386,
+    390,
+    404,
+    407,
+    411,
+    414,
+    419,
+    427,
+    434,
+    435,
+    436,
+    437,
+    440,
+    441,
+    443,
+    445,
+    451,
+    452,
+    455,
+    460,
+    461,
+    471,
+    472,
+    480,
+    483,
+    485,
+    489,
+    491,
+    492,
+    499
+  ]
+}
+              precision    recall  f1-score   support
+
+         LOC       0.90      0.88      0.89       206
+        MISC       0.68      0.54      0.60       177
+         ORG       0.78      0.65      0.71        62
+         PER       0.96      0.94      0.95       139
+
+   micro avg       0.85      0.77      0.80       584
+   macro avg       0.83      0.75      0.79       584
+weighted avg       0.83      0.77      0.80       584
+

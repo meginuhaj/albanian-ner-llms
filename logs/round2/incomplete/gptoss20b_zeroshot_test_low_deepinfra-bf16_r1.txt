@@ -1,0 +1,39 @@
+{
+  "tag": "gptoss20b_zeroshot_test_low_deepinfra-bf16_r1",
+  "model": "openai/gpt-oss-20b",
+  "mode": "zeroshot",
+  "split": "test",
+  "pin": "deepinfra/bf16",
+  "reasoning": "low",
+  "run": 1,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.6198,
+  "macro_f1": 0.5907,
+  "api_errors": 2,
+  "retried_requests": 27,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "DeepInfra": 298
+  },
+  "prompt_tokens": 72313,
+  "completion_tokens": 45494,
+  "reasoning_tokens": 25930,
+  "cost_usd": 0.007857,
+  "cost_per_1000_sentences_usd": 0.0264,
+  "median_latency_s": 1.641,
+  "elapsed_s": 191.1
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.75      0.80      0.77       206
+        MISC       0.34      0.23      0.28       177
+         ORG       0.60      0.50      0.54        62
+         PER       0.71      0.83      0.77       139
+
+   micro avg       0.64      0.60      0.62       584
+   macro avg       0.60      0.59      0.59       584
+weighted avg       0.60      0.60      0.60       584

@@ -1,0 +1,64 @@
+{
+  "endpoint": {
+    "id": "ep_ChjVf2TMEnVtSGyPVr9cg",
+    "createdAt": "2026-12-06T00:05:04.783196Z",
+    "deployments": [],
+    "endpointType": "ENDPOINT_TYPE_DEDICATED",
+    "etag": "1",
+    "name": "alexthomo/albner-gemma4-31b-ftbase",
+    "projectId": "proj_CPqaHXxuyd7moMawsXGfv",
+    "trafficSplit": [],
+    "updatedAt": "2026-12-06T00:05:04.783196Z",
+    "visibility": "VISIBILITY_PRIVATE",
+    "inputModalities": [],
+    "outputModalities": [],
+    "features": []
+  },
+  "deployment": {
+    "id": "dep_ChjVf35JjuhAcM5ZutPLV",
+    "autoscaling": {
+      "maxReplicas": 1,
+      "minReplicas": 1,
+      "scalingMetrics": [
+        {
+          "name": "inflight_requests",
+          "type": "METRIC_TARGET_TYPE_AVERAGE_VALUE",
+          "target": 8
+        }
+      ]
+    },
+    "config": "projects/proj_CaYm9oUUgGz8uPAF6cche/configs/cr_ChaFqsNnr1mkmV4Efqi7z",
+    "configId": "cr_ChaFqsNnr1mkmV4Efqi7z",
+    "createdAt": "2026-12-06T00:05:04.928231Z",
+    "endpointId": "ep_ChjVf2TMEnVtSGyPVr9cg",
+    "etag": "1",
+    "hardware": "2xnvidia-h100-80gb",
+    "model": "projects/proj_CaYm9oUUgGz8uPAF6cche/models/ml_Ch6pEtTYWWS46bZg8rH2T/revisions/rv_Ch6py64yJ8RLCKX1jr3hf",
+    "modelId": "ml_Ch6pEtTYWWS46bZg8rH2T",
+    "modelRevisionId": "rv_Ch6py64yJ8RLCKX1jr3hf",
+    "name": "alexthomo/albner-gemma4-31b-ftbase/google-gemma-4-31B-it-BF16-21980c88",
+    "projectId": "proj_CPqaHXxuyd7moMawsXGfv",
+    "status": {
+      "message": "Scheduling replicas",
+      "state": "DEPLOYMENT_STATE_PROVISIONING",
+      "details": {
+        "region": []
+      }
+    },
+    "trafficMode": "TRAFFIC_MODE_LIVE",
+    "updatedAt": "2026-12-06T00:05:04.928231Z",
+    "desiredReplicas": 1,
+    "inactiveTimeout": 30,
+    "maxConcurrentRequestsPerReplica": "45",
+    "rolloutEligibility": {
+      "source": {
+        "eligible": false,
+        "reason": "the deployment is in state PROVISIONING; it must be READY, or SCALING with at least one ready replica, to roll out from"
+      },
+      "target": {
+        "eligible": false,
+        "reason": "the deployment is in state PROVISIONING; it must be READY, STOPPED or SCALING to roll out to"
+      }
+    }
+  }
+}

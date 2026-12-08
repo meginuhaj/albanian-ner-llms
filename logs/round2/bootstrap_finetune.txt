@@ -1,0 +1,43 @@
+Paired bootstrap for the LoRA fine-tuning comparisons (Together AI, 5 Dec 2026).
+2000 resamples, seed 42. * = 95% CI excludes 0. Pairs = run-by-run comparisons significant / total.
+
+== Gemma fine-tuned against its exact base (same BF16 build, same GPU config)
+  Gemma 4 31B fine-tuned zero-shot       0.774  vs  Gemma 4 31B matched BF16 base zero-shot 0.749   diff +0.025 [+0.005, +0.047]*   pairs 7/9
+  Gemma 4 31B fine-tuned few-shot        0.841  vs  Gemma 4 31B matched BF16 base few-shot 0.825   diff +0.016 [+0.004, +0.029]*   pairs 9/9
+  Gemma 4 31B fine-tuned zero-shot       0.774  vs  Gemma 4 31B matched BF16 base few-shot 0.825   diff -0.051 [-0.074, -0.028]*   pairs 9/9
+
+== Gemma serving precision: Together BF16 base against Together FP8 base
+  Gemma 4 31B matched BF16 base zero-shot 0.749  vs  Gemma 4 31B Together base zero-shot    0.758   diff -0.009 [-0.021, +0.004]    pairs 0/9
+  Gemma 4 31B matched BF16 base few-shot 0.825  vs  Gemma 4 31B Together base few-shot     0.828   diff -0.004 [-0.014, +0.005]    pairs 0/9
+
+== Fine-tuned against base, same provider (Together; Gemma base here is the FP8 build)
+  Gemma 4 31B fine-tuned zero-shot       0.774  vs  Gemma 4 31B Together base zero-shot    0.758   diff +0.016 [-0.006, +0.039]    pairs 0/9
+  Gemma 4 31B fine-tuned few-shot        0.841  vs  Gemma 4 31B Together base few-shot     0.828   diff +0.013 [+0.001, +0.024]*   pairs 6/9
+  gpt-oss 120B fine-tuned zero-shot      0.669  vs  gpt-oss 120B Together base zero-shot   0.710   diff -0.040 [-0.069, -0.012]*   pairs 7/9
+  gpt-oss 120B fine-tuned few-shot       0.712  vs  gpt-oss 120B Together base few-shot    0.735   diff -0.023 [-0.053, +0.005]    pairs 2/9
+  gpt-oss 20B fine-tuned zero-shot       0.623  vs  gpt-oss 20B Together base zero-shot    0.627   diff -0.004 [-0.039, +0.029]    pairs 0/9
+  gpt-oss 20B fine-tuned few-shot        0.657  vs  gpt-oss 20B Together base few-shot     0.694   diff -0.038 [-0.071, -0.007]*   pairs 6/9
+
+== Fine-tuned few-shot against fine-tuned zero-shot
+  Gemma 4 31B fine-tuned few-shot        0.841  vs  Gemma 4 31B fine-tuned zero-shot       0.774   diff +0.067 [+0.043, +0.092]*   pairs 9/9
+  gpt-oss 120B fine-tuned few-shot       0.712  vs  gpt-oss 120B fine-tuned zero-shot      0.669   diff +0.043 [+0.008, +0.079]*   pairs 9/9
+  gpt-oss 20B fine-tuned few-shot        0.657  vs  gpt-oss 20B fine-tuned zero-shot       0.623   diff +0.034 [-0.002, +0.070]    pairs 1/9
+
+== Fine-tuned zero-shot against base few-shot (training data vs 5 retrieved examples)
+  Gemma 4 31B fine-tuned zero-shot       0.774  vs  Gemma 4 31B Together base few-shot     0.828   diff -0.055 [-0.079, -0.032]*   pairs 9/9
+  gpt-oss 120B fine-tuned zero-shot      0.669  vs  gpt-oss 120B Together base few-shot    0.735   diff -0.066 [-0.100, -0.030]*   pairs 9/9
+  gpt-oss 20B fine-tuned zero-shot       0.623  vs  gpt-oss 20B Together base few-shot     0.694   diff -0.071 [-0.106, -0.037]*   pairs 9/9
+
+== Provider: Together base against OpenRouter base
+  Gemma 4 31B Together base zero-shot    0.758  vs  Gemma 4 31B OpenRouter zero-shot       0.752   diff +0.006 [-0.006, +0.017]    pairs 0/9
+  Gemma 4 31B Together base few-shot     0.828  vs  Gemma 4 31B OpenRouter few-shot        0.833   diff -0.005 [-0.013, +0.003]    pairs 3/9
+  gpt-oss 120B Together base zero-shot   0.710  vs  gpt-oss 120B OpenRouter zero-shot      0.704   diff +0.005 [-0.013, +0.023]    pairs 0/9
+  gpt-oss 120B Together base few-shot    0.735  vs  gpt-oss 120B OpenRouter few-shot       0.744   diff -0.009 [-0.027, +0.010]    pairs 0/9
+  gpt-oss 20B Together base zero-shot    0.627  vs  gpt-oss 20B OpenRouter zero-shot       0.631   diff -0.003 [-0.029, +0.021]    pairs 0/9
+  gpt-oss 20B Together base few-shot     0.694  vs  gpt-oss 20B OpenRouter few-shot        0.697   diff -0.002 [-0.023, +0.020]    pairs 0/9
+
+== Fine-tuned Gemma against the best prompted models
+  Gemma 4 31B fine-tuned few-shot        0.841  vs  Mistral Large 4 few-shot               0.840   diff +0.001 [-0.021, +0.021]    pairs 0/9
+  Gemma 4 31B fine-tuned few-shot        0.841  vs  Gemma 4 31B OpenRouter few-shot        0.833   diff +0.008 [-0.004, +0.019]    pairs 2/9
+  Gemma 4 31B fine-tuned few-shot        0.841  vs  Qwen 3.8 27B few-shot                  0.824   diff +0.017 [-0.004, +0.037]    pairs 0/9
+

@@ -1,0 +1,62 @@
+[deepseekv4pro_fewshot_test_off_unpinned_r2] model=deepseek/deepseek-v4-pro-0813 pin=none reasoning=off max_tokens=1000 sentences=300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 25/300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 50/300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 75/300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 100/300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 125/300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 150/300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 175/300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 200/300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 225/300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 250/300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 275/300
+[deepseekv4pro_fewshot_test_off_unpinned_r2] 300/300
+{
+  "tag": "deepseekv4pro_fewshot_test_off_unpinned_r2",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "none",
+  "reasoning": "off",
+  "run": 2,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.8168,
+  "macro_f1": 0.7963,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "CoreWeave": 16,
+    "Nebius": 9,
+    "Wafer": 80,
+    "Together": 20,
+    "DigitalOcean": 39,
+    "Baidu": 34,
+    "Relace": 76,
+    "BaseTen": 21,
+    "Alibaba": 3,
+    "Pearl Research": 2
+  },
+  "prompt_tokens": 268325,
+  "completion_tokens": 11020,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.24378,
+  "cost_per_1000_sentences_usd": 0.8126,
+  "median_latency_s": 0.932,
+  "elapsed_s": 129.4
+}
+              precision    recall  f1-score   support
+
+         LOC       0.89      0.92      0.90       206
+        MISC       0.70      0.59      0.64       177
+         ORG       0.81      0.63      0.71        62
+         PER       0.91      0.96      0.93       139
+
+   micro avg       0.84      0.80      0.82       584
+   macro avg       0.83      0.77      0.80       584
+weighted avg       0.83      0.80      0.81       584
+

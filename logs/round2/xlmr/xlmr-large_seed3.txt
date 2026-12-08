@@ -1,0 +1,31 @@
+{
+  "tag": "xlmr-large_seed3",
+  "model": "xlm-roberta-large",
+  "seed": 3,
+  "device": "cuda",
+  "best_checkpoint": "../models/xlmr_model/seeds/xlmr-large_seed3/checkpoint-128",
+  "epochs_run": 7.0,
+  "dev_micro_f1": 0.8228,
+  "micro_f1": 0.7411,
+  "macro_f1": 0.7133,
+  "train_minutes": 3.2,
+  "hyperparameters": {
+    "lr": 2e-05,
+    "batch": 16,
+    "max_epochs": 20,
+    "warmup_steps": 64,
+    "weight_decay": 0.01,
+    "early_stopping_patience": 3
+  }
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.83      0.88      0.85       206
+        MISC       0.56      0.53      0.54       177
+         ORG       0.56      0.56      0.56        62
+         PER       0.90      0.89      0.90       139
+
+   micro avg       0.74      0.74      0.74       584
+   macro avg       0.71      0.72      0.71       584
+weighted avg       0.73      0.74      0.74       584

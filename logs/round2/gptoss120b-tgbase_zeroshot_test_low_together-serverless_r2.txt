@@ -1,0 +1,42 @@
+{
+  "tag": "gptoss120b-tgbase_zeroshot_test_low_together-serverless_r2",
+  "model": "openai/gpt-oss-120b",
+  "mode": "zeroshot",
+  "split": "test",
+  "pin": "together/serverless",
+  "reasoning": "low",
+  "run": 2,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7027,
+  "macro_f1": 0.6617,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "Together (serverless)": 300
+  },
+  "prompt_tokens": 76093,
+  "completion_tokens": 35864,
+  "reasoning_tokens": 26069,
+  "cost_usd": 0,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.0,
+  "median_latency_s": 1.234,
+  "elapsed_s": 85.8
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.85      0.86      0.85       206
+        MISC       0.52      0.25      0.34       177
+         ORG       0.66      0.53      0.59        62
+         PER       0.85      0.88      0.86       139
+
+   micro avg       0.77      0.65      0.70       584
+   macro avg       0.72      0.63      0.66       584
+weighted avg       0.73      0.65      0.67       584

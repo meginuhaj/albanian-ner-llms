@@ -1,0 +1,40 @@
+{
+  "tag": "gptoss120b_fewshot_test_low_venice-int4_r2",
+  "model": "openai/gpt-oss-120b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "venice/int4",
+  "reasoning": "low",
+  "run": 2,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7336,
+  "macro_f1": 0.7267,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 2,
+  "json_failures": 8,
+  "truncated": 1,
+  "providers": {
+    "Venice": 300
+  },
+  "prompt_tokens": 275019,
+  "completion_tokens": 63848,
+  "reasoning_tokens": 23748,
+  "cost_usd": 0.016792,
+  "cost_per_1000_sentences_usd": 0.056,
+  "median_latency_s": 3.711,
+  "elapsed_s": 1871.7
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.83      0.80      0.82       206
+        MISC       0.58      0.47      0.52       177
+         ORG       0.74      0.65      0.69        62
+         PER       0.90      0.87      0.88       139
+
+   micro avg       0.77      0.70      0.73       584
+   macro avg       0.76      0.70      0.73       584
+weighted avg       0.76      0.70      0.73       584

@@ -1,0 +1,5 @@
+round2_resume_runs.sh: line 23: 66040 Terminated: 15          { for r in 1 2 3;
+do
+    one $G120 gptoss120b fewshot deepinfra/bf16 high $r 3;
+done; }
+ALL_DONE

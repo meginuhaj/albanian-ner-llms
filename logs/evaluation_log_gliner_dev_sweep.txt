@@ -1,0 +1,20 @@
+GLiNER label-wording + threshold sweep, run on data/dev.txt only (supervisor-requested fix)
+
+MISC label='nationality, event, or title of a work'      threshold=0.6  micro F1=0.6417  macro F1=0.5319
+MISC label='nationality, event, or title of a work'      threshold=0.5  micro F1=0.6328  macro F1=0.5220
+MISC label='miscellaneous'                               threshold=0.6  micro F1=0.6310  macro F1=0.5389
+MISC label='other proper name'                           threshold=0.6  micro F1=0.6296  macro F1=0.5154
+MISC label='nationality or event'                        threshold=0.6  micro F1=0.6282  macro F1=0.5151
+MISC label='nationality, event, or title of a work'      threshold=0.4  micro F1=0.6211  macro F1=0.5122
+MISC label='other proper name'                           threshold=0.5  micro F1=0.6199  macro F1=0.5027
+MISC label='nationality or event'                        threshold=0.5  micro F1=0.6168  macro F1=0.5245
+MISC label='miscellaneous'                               threshold=0.5  micro F1=0.6102  macro F1=0.5226
+MISC label='nationality or event'                        threshold=0.4  micro F1=0.6092  macro F1=0.5194
+MISC label='nationality, event, or title of a work'      threshold=0.3  micro F1=0.6011  macro F1=0.4945
+MISC label='nationality or event'                        threshold=0.3  micro F1=0.5995  macro F1=0.5247
+MISC label='other proper name'                           threshold=0.4  micro F1=0.5938  macro F1=0.4798
+MISC label='miscellaneous'                               threshold=0.4  micro F1=0.5842  macro F1=0.5173
+MISC label='other proper name'                           threshold=0.3  micro F1=0.5714  macro F1=0.4597
+MISC label='miscellaneous'                               threshold=0.3  micro F1=0.5539  macro F1=0.5006
+
+Best on dev: label='nationality, event, or title of a work' threshold=0.6 micro F1=0.6417 macro F1=0.5319

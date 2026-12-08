@@ -1,0 +1,70 @@
+Paired bootstrap for every comparison the AINA 2027 paper reports.
+2000 resamples, seed 42. * = 95% CI excludes 0. Pairs = run-by-run comparisons significant / total.
+
+== Few-shot against zero-shot, per model (RQ2)
+  Mistral Large 4 few-shot                     0.840  vs  Mistral Large 4 zero-shot                    0.767   diff +0.073 [+0.044, +0.101]*   pairs 9/9
+  Gemma 4 31B few-shot                         0.833  vs  Gemma 4 31B zero-shot                        0.752   diff +0.081 [+0.055, +0.109]*   pairs 9/9
+  Qwen 3.8 27B few-shot                        0.824  vs  Qwen 3.8 27B zero-shot                       0.720   diff +0.104 [+0.074, +0.138]*   pairs 9/9
+  DeepSeek V4 Pro few-shot                     0.821  vs  DeepSeek V4 Pro zero-shot                    0.656   diff +0.166 [+0.127, +0.208]*   pairs 9/9
+  gpt-oss 120B few-shot (low)                  0.744  vs  gpt-oss 120B zero-shot (low)                 0.704   diff +0.040 [+0.011, +0.072]*   pairs 9/9
+  gpt-oss 20B few-shot                         0.697  vs  gpt-oss 20B zero-shot                        0.631   diff +0.066 [+0.032, +0.102]*   pairs 9/9
+  Mistral Small 3.2 few-shot (pinned)          0.698  vs  Mistral Small 3.2 zero-shot (pinned)         0.449   diff +0.249 [+0.212, +0.287]*   pairs 9/9
+  Qwen 2.5 72B few-shot (pinned)               0.666  vs  Qwen 2.5 72B zero-shot (pinned)              0.529   diff +0.137 [+0.094, +0.181]*   pairs 9/9
+  Llama 3.1 8B few-shot (pinned)               0.359  vs  Llama 3.1 8B zero-shot (pinned)              0.141   diff +0.217 [+0.183, +0.248]*   pairs 9/9
+
+== Top four few-shot models, all pairs (RQ1)
+  Mistral Large 4 few-shot                     0.840  vs  Gemma 4 31B few-shot                         0.833   diff +0.007 [-0.011, +0.027]    pairs 0/9
+  Mistral Large 4 few-shot                     0.840  vs  Qwen 3.8 27B few-shot                        0.824   diff +0.016 [-0.004, +0.035]    pairs 2/9
+  Mistral Large 4 few-shot                     0.840  vs  DeepSeek V4 Pro few-shot                     0.821   diff +0.019 [+0.001, +0.037]*   pairs 3/9
+  Gemma 4 31B few-shot                         0.833  vs  Qwen 3.8 27B few-shot                        0.824   diff +0.009 [-0.010, +0.027]    pairs 0/9
+  Gemma 4 31B few-shot                         0.833  vs  DeepSeek V4 Pro few-shot                     0.821   diff +0.012 [-0.007, +0.030]    pairs 0/9
+  Qwen 3.8 27B few-shot                        0.824  vs  DeepSeek V4 Pro few-shot                     0.821   diff +0.003 [-0.016, +0.022]    pairs 0/9
+
+== Zero-shot leaders
+  Mistral Large 4 zero-shot                    0.767  vs  Gemma 4 31B zero-shot                        0.752   diff +0.015 [-0.012, +0.044]    pairs 0/9
+  Gemma 4 31B zero-shot                        0.752  vs  Qwen 3.8 27B zero-shot                       0.720   diff +0.032 [+0.003, +0.062]*   pairs 8/9
+
+== New models against the best earlier model (RQ1)
+  Mistral Large 4 few-shot                     0.840  vs  Hermes 3 405B few-shot (earlier, unpinned)   0.773   diff +0.067 [+0.038, +0.095]*   pairs 3/3
+  Gemma 4 31B few-shot                         0.833  vs  Hermes 3 405B few-shot (earlier, unpinned)   0.773   diff +0.060 [+0.030, +0.090]*   pairs 3/3
+  Qwen 3.8 27B few-shot                        0.824  vs  Hermes 3 405B few-shot (earlier, unpinned)   0.773   diff +0.051 [+0.020, +0.083]*   pairs 3/3
+  DeepSeek V4 Pro few-shot                     0.821  vs  Hermes 3 405B few-shot (earlier, unpinned)   0.773   diff +0.048 [+0.019, +0.078]*   pairs 3/3
+  gpt-oss 120B few-shot (low)                  0.744  vs  Hermes 3 405B few-shot (earlier, unpinned)   0.773   diff -0.029 [-0.063, +0.004]    pairs 0/3
+  gpt-oss 20B few-shot                         0.697  vs  Hermes 3 405B few-shot (earlier, unpinned)   0.773   diff -0.076 [-0.114, -0.041]*   pairs 3/3
+
+== LLMs against fine-tuned XLM-R (RQ2)
+  Mistral Large 4 few-shot                     0.840  vs  XLM-R large (3 seeds)                        0.787   diff +0.053 [+0.027, +0.080]*   pairs 6/9
+  Gemma 4 31B few-shot                         0.833  vs  XLM-R large (3 seeds)                        0.787   diff +0.046 [+0.019, +0.073]*   pairs 6/9
+  Qwen 3.8 27B few-shot                        0.824  vs  XLM-R large (3 seeds)                        0.787   diff +0.037 [+0.010, +0.068]*   pairs 5/9
+  DeepSeek V4 Pro few-shot                     0.821  vs  XLM-R large (3 seeds)                        0.787   diff +0.034 [+0.009, +0.062]*   pairs 4/9
+  gpt-oss 120B few-shot (low)                  0.744  vs  XLM-R large (3 seeds)                        0.787   diff -0.043 [-0.076, -0.010]*   pairs 6/9
+  gpt-oss 120B few-shot (high)                 0.786  vs  XLM-R large (3 seeds)                        0.787   diff -0.001 [-0.033, +0.029]    pairs 5/9
+  Mistral Large 4 few-shot                     0.840  vs  XLM-R base (3 seeds)                         0.778   diff +0.062 [+0.035, +0.091]*   pairs 9/9
+  Gemma 4 31B few-shot                         0.833  vs  XLM-R base (3 seeds)                         0.778   diff +0.055 [+0.028, +0.084]*   pairs 9/9
+  Qwen 3.8 27B few-shot                        0.824  vs  XLM-R base (3 seeds)                         0.778   diff +0.046 [+0.017, +0.076]*   pairs 9/9
+  DeepSeek V4 Pro few-shot                     0.821  vs  XLM-R base (3 seeds)                         0.778   diff +0.043 [+0.018, +0.071]*   pairs 9/9
+  gpt-oss 120B few-shot (low)                  0.744  vs  XLM-R base (3 seeds)                         0.778   diff -0.034 [-0.066, -0.001]*   pairs 3/9
+  XLM-R large (3 seeds)                        0.787  vs  XLM-R base (3 seeds)                         0.778   diff +0.009 [-0.012, +0.032]    pairs 4/9
+  XLM-R base (3 seeds)                         0.778  vs  XLM-R base, seed 42 (earlier)                0.766   diff +0.011 [-0.010, +0.034]    pairs 0/3
+
+== Reasoning effort (RQ3)
+  gpt-oss 120B few-shot (high)                 0.786  vs  gpt-oss 120B few-shot (low)                  0.744   diff +0.042 [+0.013, +0.070]*   pairs 9/9
+
+== Serving precision against deepinfra/bf16 (RQ5)
+  gpt-oss 120B cerebras/fp16                   0.732  vs  gpt-oss 120B few-shot (low)                  0.744   diff -0.012 [-0.041, +0.013]    pairs 0/9
+  gpt-oss 120B coreweave/fp4                   0.741  vs  gpt-oss 120B few-shot (low)                  0.744   diff -0.003 [-0.022, +0.016]    pairs 0/9
+  gpt-oss 120B nebius/fp4                      0.743  vs  gpt-oss 120B few-shot (low)                  0.744   diff -0.001 [-0.019, +0.018]    pairs 0/9
+  gpt-oss 120B venice/int4                     0.730  vs  gpt-oss 120B few-shot (low)                  0.744   diff -0.014 [-0.033, +0.004]    pairs 0/9
+
+== Unpinned against pinned (RQ5)
+  gpt-oss 120B few-shot unpinned               0.742  vs  gpt-oss 120B few-shot (low)                  0.744   diff -0.001 [-0.020, +0.016]    pairs 0/9
+  Gemma 4 31B few-shot unpinned                0.827  vs  Gemma 4 31B few-shot                         0.833   diff -0.006 [-0.014, +0.002]    pairs 1/9
+  DeepSeek V4 Pro few-shot unpinned            0.819  vs  DeepSeek V4 Pro few-shot                     0.821   diff -0.002 [-0.009, +0.004]    pairs 0/9
+
+== Earlier models: pinned reruns against the earlier unpinned runs
+  Mistral Small 3.2 few-shot (pinned)          0.698  vs  Mistral Small 3.2 few-shot (earlier, unpinned) 0.701   diff -0.002 [-0.021, +0.017]    pairs 0/3
+  Mistral Small 3.2 zero-shot (pinned)         0.449  vs  Mistral Small 3.2 zero-shot (earlier, unpinned) 0.427   diff +0.022 [-0.006, +0.056]    pairs 0/3
+  Qwen 2.5 72B few-shot (pinned)               0.666  vs  Qwen 2.5 72B few-shot (earlier, unpinned)    0.665   diff +0.001 [-0.014, +0.018]    pairs 0/3
+  Qwen 2.5 72B zero-shot (pinned)              0.529  vs  Qwen 2.5 72B zero-shot (earlier, unpinned)   0.544   diff -0.015 [-0.041, +0.008]    pairs 0/3
+  Llama 3.1 8B few-shot (pinned)               0.359  vs  Llama 3.1 8B few-shot (earlier)              0.377   diff -0.018 [-0.052, +0.012]    pairs 0/3
+

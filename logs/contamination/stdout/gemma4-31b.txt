@@ -1,0 +1,66 @@
+[gemma4-31b_off_deepinfra-fp8] model=google/gemma-4-31b-it pin=deepinfra/fp8 reasoning=off requests=800
+[gemma4-31b_off_deepinfra-fp8] 50/800
+[gemma4-31b_off_deepinfra-fp8] 100/800
+[gemma4-31b_off_deepinfra-fp8] 150/800
+[gemma4-31b_off_deepinfra-fp8] 200/800
+[gemma4-31b_off_deepinfra-fp8] 250/800
+[gemma4-31b_off_deepinfra-fp8] 300/800
+[gemma4-31b_off_deepinfra-fp8] 350/800
+[gemma4-31b_off_deepinfra-fp8] 400/800
+[gemma4-31b_off_deepinfra-fp8] 450/800
+[gemma4-31b_off_deepinfra-fp8] 500/800
+[gemma4-31b_off_deepinfra-fp8] 550/800
+[gemma4-31b_off_deepinfra-fp8] 600/800
+[gemma4-31b_off_deepinfra-fp8] 650/800
+[gemma4-31b_off_deepinfra-fp8] 700/800
+[gemma4-31b_off_deepinfra-fp8] 750/800
+[gemma4-31b_off_deepinfra-fp8] 800/800
+{
+  "tag": "gemma4-31b_off_deepinfra-fp8",
+  "model": "google/gemma-4-31b-it",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "max_tokens": 300,
+  "temperature": 0,
+  "requests": 800,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 0,
+  "empty_completions": 0,
+  "cells": {
+    "albner_test/general": {
+      "n": 300,
+      "near_verbatim": 3,
+      "exact": 0,
+      "near_verbatim_rate": 0.01,
+      "mean_distance": 0.7367,
+      "median_distance": 0.7619
+    },
+    "albner_test/guided": {
+      "n": 300,
+      "near_verbatim": 4,
+      "exact": 3,
+      "near_verbatim_rate": 0.0133,
+      "mean_distance": 0.7308,
+      "median_distance": 0.7593
+    },
+    "control/general": {
+      "n": 100,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.762,
+      "median_distance": 0.7778
+    },
+    "control/guided": {
+      "n": 100,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.7469,
+      "median_distance": 0.7674
+    }
+  },
+  "cost_usd": 0.019721,
+  "elapsed_s": 468.4
+}

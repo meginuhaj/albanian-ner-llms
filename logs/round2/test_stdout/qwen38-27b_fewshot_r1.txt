@@ -1,0 +1,52 @@
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] model=qwen/qwen3.8-27b pin=deepinfra/fp8 reasoning=off max_tokens=1000 sentences=300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 25/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 50/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 75/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 100/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 125/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 150/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 175/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 200/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 225/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 250/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 275/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1] 300/300
+{
+  "tag": "qwen38-27b_fewshot_test_off_deepinfra-fp8_r1",
+  "model": "qwen/qwen3.8-27b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.8251,
+  "macro_f1": 0.8049,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 289717,
+  "completion_tokens": 11016,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.064113,
+  "cost_per_1000_sentences_usd": 0.2137,
+  "median_latency_s": 1.368,
+  "elapsed_s": 91.9
+}
+              precision    recall  f1-score   support
+
+         LOC       0.89      0.90      0.90       206
+        MISC       0.74      0.59      0.66       177
+         ORG       0.84      0.61      0.71        62
+         PER       0.96      0.94      0.95       139
+
+   micro avg       0.87      0.79      0.83       584
+   macro avg       0.86      0.76      0.80       584
+weighted avg       0.86      0.79      0.82       584
+

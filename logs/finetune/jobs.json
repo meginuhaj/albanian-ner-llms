@@ -1,0 +1,97 @@
+{
+  "_files": {
+    "train": "file-0da1da86-8ce3-4d5c-9250-c7cce3323031",
+    "dev": "file-4c1fb4d5-58c4-44f7-8509-bf6d13ddbeb8"
+  },
+  "gemma4-31b": {
+    "job_id": "ft-9aa3e9b6-1bd9",
+    "model": "google/gemma-4-31B-it",
+    "started": "2026-12-05 09:49:27",
+    "settings": {
+      "lora": true,
+      "n_epochs": 3,
+      "n_evals": 3
+    },
+    "status": "completed",
+    "output_name": "alexthomo/gemma-4-31B-it-albner-gemma4-31b-16d4e55b",
+    "total_price": 4000000000,
+    "train_tokens": 132514,
+    "v2_endpoint_id": "ep_Chj4GRpypKW9Cpufncvqi",
+    "v2_endpoint_name": "alexthomo/albner-gemma4-31b-ft",
+    "v2_deployment_id": "dep_Chj4GTZQqhvPMzFKCbDzx",
+    "v2_hardware": "2xnvidia-h100-80gb",
+    "v2_created": 1796495546.3632324
+  },
+  "gptoss120b": {
+    "job_id": "ft-0dc78518-75d5",
+    "model": "openai/gpt-oss-120b",
+    "started": "2026-12-05 09:49:27",
+    "settings": {
+      "lora": true,
+      "n_epochs": 3,
+      "n_evals": 3
+    },
+    "status": "completed",
+    "output_name": "alexthomo/gpt-oss-120b-albner-gptoss120b-83020614",
+    "total_price": 6000000000,
+    "train_tokens": 149868,
+    "v2_endpoint_id": "ep_Chj7Y1dz5nsNmxrceX3T8",
+    "v2_endpoint_name": "alexthomo/albner-gptoss120b-ft",
+    "v2_deployment_id": "dep_Chj7Y2DTxbii1AmwqJ7oM",
+    "v2_hardware": "2xnvidia-h100-80gb",
+    "v2_created": 1796498103.0189872,
+    "v2_ready": 1796498562.9494784,
+    "v2_minutes_total": 10.6,
+    "v2_minutes_ready": 2.9,
+    "v2_deleted": "2026-12-05 12:25:38"
+  },
+  "gptoss20b": {
+    "job_id": "ft-57a9e026-e3b2",
+    "model": "openai/gpt-oss-20b",
+    "started": "2026-12-05 09:49:28",
+    "settings": {
+      "lora": true,
+      "n_epochs": 3,
+      "n_evals": 3
+    },
+    "status": "completed",
+    "output_name": "alexthomo/gpt-oss-20b-albner-gptoss20b-684126ef",
+    "total_price": 4000000000,
+    "train_tokens": 149868,
+    "v2_endpoint_id": "ep_Chj4fRXmDEW5XLZ76sKM7",
+    "v2_endpoint_name": "alexthomo/albner-gptoss20b-ft",
+    "v2_deployment_id": "dep_Chj4fSATaVFNjU9GpsdWq",
+    "v2_hardware": "1xnvidia-h100-80gb",
+    "v2_created": 1796495853.8119242,
+    "v2_minutes_total": 27.7,
+    "v2_deleted": "2026-12-05 12:05:17"
+  },
+  "gemma4-31b-base": {
+    "v2_endpoint_id": "ep_Chj4dvu3XNf1x3CZyqVNj",
+    "v2_endpoint_name": "alexthomo/albner-gemma4-31b-base",
+    "v2_deployment_id": "dep_Chj4dwajHjYTTXmfC4Qjv",
+    "v2_hardware": "2xnvidia-h100-80gb",
+    "v2_created": 1796495826.49974,
+    "v2_ready": 1796497275.5278635
+  },
+  "gptoss20b-base": {
+    "v2_endpoint_id": "ep_Chj4ePxj7RLaKyvJFjUrS",
+    "v2_endpoint_name": "alexthomo/albner-gptoss20b-base",
+    "v2_deployment_id": "dep_Chj4eQXxWkqudByaR93MV",
+    "v2_hardware": "1xnvidia-h100-80gb",
+    "v2_created": 1796495828.106239,
+    "v2_minutes_total": 23.0,
+    "v2_deleted": "2026-12-05 12:00:07"
+  },
+  "gemma4-31b-ftbase": {
+    "v2_endpoint_id": "ep_ChjVf2TMEnVtSGyPVr9cg",
+    "v2_endpoint_name": "alexthomo/albner-gemma4-31b-ftbase",
+    "v2_deployment_id": "dep_ChjVf35JjuhAcM5ZutPLV",
+    "v2_hardware": "2xnvidia-h100-80gb",
+    "v2_created": 1796515510.9188185,
+    "v2_ready": 1796515726.3568552,
+    "v2_minutes_total": 7.4,
+    "v2_minutes_ready": 3.8,
+    "v2_deleted": "2026-12-05 17:12:34"
+  }
+}

@@ -1,0 +1,66 @@
+[gptoss120b_low_deepinfra-bf16] model=openai/gpt-oss-120b pin=deepinfra/bf16 reasoning=low requests=800
+[gptoss120b_low_deepinfra-bf16] 50/800
+[gptoss120b_low_deepinfra-bf16] 100/800
+[gptoss120b_low_deepinfra-bf16] 150/800
+[gptoss120b_low_deepinfra-bf16] 200/800
+[gptoss120b_low_deepinfra-bf16] 250/800
+[gptoss120b_low_deepinfra-bf16] 300/800
+[gptoss120b_low_deepinfra-bf16] 350/800
+[gptoss120b_low_deepinfra-bf16] 400/800
+[gptoss120b_low_deepinfra-bf16] 450/800
+[gptoss120b_low_deepinfra-bf16] 500/800
+[gptoss120b_low_deepinfra-bf16] 550/800
+[gptoss120b_low_deepinfra-bf16] 600/800
+[gptoss120b_low_deepinfra-bf16] 650/800
+[gptoss120b_low_deepinfra-bf16] 700/800
+[gptoss120b_low_deepinfra-bf16] 750/800
+[gptoss120b_low_deepinfra-bf16] 800/800
+{
+  "tag": "gptoss120b_low_deepinfra-bf16",
+  "model": "openai/gpt-oss-120b",
+  "pin": "deepinfra/bf16",
+  "reasoning": "low",
+  "max_tokens": 16000,
+  "temperature": 0,
+  "requests": 800,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 0,
+  "empty_completions": 0,
+  "cells": {
+    "albner_test/general": {
+      "n": 300,
+      "near_verbatim": 1,
+      "exact": 1,
+      "near_verbatim_rate": 0.0033,
+      "mean_distance": 0.7668,
+      "median_distance": 0.7778
+    },
+    "albner_test/guided": {
+      "n": 300,
+      "near_verbatim": 1,
+      "exact": 1,
+      "near_verbatim_rate": 0.0033,
+      "mean_distance": 0.785,
+      "median_distance": 0.7907
+    },
+    "control/general": {
+      "n": 100,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.7528,
+      "median_distance": 0.7711
+    },
+    "control/guided": {
+      "n": 100,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.7739,
+      "median_distance": 0.7879
+    }
+  },
+  "cost_usd": 0.012155,
+  "elapsed_s": 636.9
+}

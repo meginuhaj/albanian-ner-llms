@@ -1,0 +1,49 @@
+{
+  "tag": "gptoss120b_low_deepinfra-bf16_limit2",
+  "model": "openai/gpt-oss-120b",
+  "pin": "deepinfra/bf16",
+  "reasoning": "low",
+  "max_tokens": 16000,
+  "temperature": 0,
+  "requests": 8,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 0,
+  "empty_completions": 0,
+  "cells": {
+    "albner_test/general": {
+      "n": 2,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.7903,
+      "median_distance": 0.8056
+    },
+    "albner_test/guided": {
+      "n": 2,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.7778,
+      "median_distance": 0.7778
+    },
+    "control/general": {
+      "n": 2,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.8043,
+      "median_distance": 0.8085
+    },
+    "control/guided": {
+      "n": 2,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.7863,
+      "median_distance": 0.8182
+    }
+  },
+  "cost_usd": 0.000129,
+  "elapsed_s": 4.7
+}

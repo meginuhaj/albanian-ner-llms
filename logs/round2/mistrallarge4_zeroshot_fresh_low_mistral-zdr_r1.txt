@@ -1,0 +1,42 @@
+{
+  "tag": "mistrallarge4_zeroshot_fresh_low_mistral-zdr_r1",
+  "model": "mistralai/mistral-large-4-0",
+  "mode": "zeroshot",
+  "split": "fresh",
+  "pin": "mistral/zdr",
+  "reasoning": "low",
+  "run": 1,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 100,
+  "micro_f1": 0.7904,
+  "macro_f1": 0.8022,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "Mistral": 100
+  },
+  "prompt_tokens": 22419,
+  "completion_tokens": 180585,
+  "reasoning_tokens": 176010,
+  "cost_usd": 0.394922,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 3.9492,
+  "median_latency_s": 12.898,
+  "elapsed_s": 302.5
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.85      0.93      0.89        44
+        MISC       0.50      0.60      0.55        53
+         ORG       0.93      0.87      0.90        45
+         PER       0.79      0.98      0.87        53
+
+   micro avg       0.75      0.84      0.79       195
+   macro avg       0.77      0.85      0.80       195
+weighted avg       0.76      0.84      0.79       195

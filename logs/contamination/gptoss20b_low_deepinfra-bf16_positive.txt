@@ -1,0 +1,33 @@
+{
+  "tag": "gptoss20b_low_deepinfra-bf16_positive",
+  "model": "openai/gpt-oss-20b",
+  "pin": "deepinfra/bf16",
+  "reasoning": "low",
+  "max_tokens": 16000,
+  "temperature": 0,
+  "requests": 116,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 0,
+  "empty_completions": 0,
+  "cells": {
+    "positive/general": {
+      "n": 58,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.7815,
+      "median_distance": 0.7875
+    },
+    "positive/guided": {
+      "n": 58,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.8025,
+      "median_distance": 0.7941
+    }
+  },
+  "cost_usd": 0.002249,
+  "elapsed_s": 396.7
+}

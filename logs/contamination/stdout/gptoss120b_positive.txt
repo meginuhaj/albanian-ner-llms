@@ -1,0 +1,37 @@
+[gptoss120b_low_deepinfra-bf16_positive] model=openai/gpt-oss-120b pin=deepinfra/bf16 reasoning=low requests=116
+[gptoss120b_low_deepinfra-bf16_positive] 50/116
+[gptoss120b_low_deepinfra-bf16_positive] 100/116
+[gptoss120b_low_deepinfra-bf16_positive] 116/116
+{
+  "tag": "gptoss120b_low_deepinfra-bf16_positive",
+  "model": "openai/gpt-oss-120b",
+  "pin": "deepinfra/bf16",
+  "reasoning": "low",
+  "max_tokens": 16000,
+  "temperature": 0,
+  "requests": 116,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 0,
+  "empty_completions": 0,
+  "cells": {
+    "positive/general": {
+      "n": 58,
+      "near_verbatim": 1,
+      "exact": 0,
+      "near_verbatim_rate": 0.0172,
+      "mean_distance": 0.7463,
+      "median_distance": 0.7714
+    },
+    "positive/guided": {
+      "n": 58,
+      "near_verbatim": 0,
+      "exact": 0,
+      "near_verbatim_rate": 0.0,
+      "mean_distance": 0.8084,
+      "median_distance": 0.7959
+    }
+  },
+  "cost_usd": 0.001593,
+  "elapsed_s": 348.2
+}

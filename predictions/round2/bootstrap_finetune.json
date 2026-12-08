@@ -1,0 +1,358 @@
+{
+ "resamples": 2000,
+ "seed": 42,
+ "sections": {
+  "Gemma fine-tuned against its exact base (same BF16 build, same GPU config)": [
+   {
+    "a": "Gemma 4 31B fine-tuned zero-shot",
+    "b": "Gemma 4 31B matched BF16 base zero-shot",
+    "a_mean": 0.7738,
+    "b_mean": 0.7491,
+    "diff": 0.0246,
+    "ci": [
+     0.0048,
+     0.0474
+    ],
+    "significant": true,
+    "pairs_significant": "7/9"
+   },
+   {
+    "a": "Gemma 4 31B fine-tuned few-shot",
+    "b": "Gemma 4 31B matched BF16 base few-shot",
+    "a_mean": 0.8408,
+    "b_mean": 0.8245,
+    "diff": 0.0163,
+    "ci": [
+     0.0043,
+     0.0286
+    ],
+    "significant": true,
+    "pairs_significant": "9/9"
+   },
+   {
+    "a": "Gemma 4 31B fine-tuned zero-shot",
+    "b": "Gemma 4 31B matched BF16 base few-shot",
+    "a_mean": 0.7738,
+    "b_mean": 0.8245,
+    "diff": -0.0507,
+    "ci": [
+     -0.0737,
+     -0.0284
+    ],
+    "significant": true,
+    "pairs_significant": "9/9"
+   }
+  ],
+  "Gemma serving precision: Together BF16 base against Together FP8 base": [
+   {
+    "a": "Gemma 4 31B matched BF16 base zero-shot",
+    "b": "Gemma 4 31B Together base zero-shot",
+    "a_mean": 0.7491,
+    "b_mean": 0.7577,
+    "diff": -0.0085,
+    "ci": [
+     -0.0214,
+     0.0035
+    ],
+    "significant": false,
+    "pairs_significant": "0/9"
+   },
+   {
+    "a": "Gemma 4 31B matched BF16 base few-shot",
+    "b": "Gemma 4 31B Together base few-shot",
+    "a_mean": 0.8245,
+    "b_mean": 0.8283,
+    "diff": -0.0038,
+    "ci": [
+     -0.0137,
+     0.005
+    ],
+    "significant": false,
+    "pairs_significant": "0/9"
+   }
+  ],
+  "Fine-tuned against base, same provider (Together; Gemma base here is the FP8 build)": [
+   {
+    "a": "Gemma 4 31B fine-tuned zero-shot",
+    "b": "Gemma 4 31B Together base zero-shot",
+    "a_mean": 0.7738,
+    "b_mean": 0.7577,
+    "diff": 0.0161,
+    "ci": [
+     -0.0058,
+     0.039
+    ],
+    "significant": false,
+    "pairs_significant": "0/9"
+   },
+   {
+    "a": "Gemma 4 31B fine-tuned few-shot",
+    "b": "Gemma 4 31B Together base few-shot",
+    "a_mean": 0.8408,
+    "b_mean": 0.8283,
+    "diff": 0.0125,
+    "ci": [
+     0.0009,
+     0.0241
+    ],
+    "significant": true,
+    "pairs_significant": "6/9"
+   },
+   {
+    "a": "gpt-oss 120B fine-tuned zero-shot",
+    "b": "gpt-oss 120B Together base zero-shot",
+    "a_mean": 0.6693,
+    "b_mean": 0.7095,
+    "diff": -0.0402,
+    "ci": [
+     -0.0686,
+     -0.012
+    ],
+    "significant": true,
+    "pairs_significant": "7/9"
+   },
+   {
+    "a": "gpt-oss 120B fine-tuned few-shot",
+    "b": "gpt-oss 120B Together base few-shot",
+    "a_mean": 0.7119,
+    "b_mean": 0.7349,
+    "diff": -0.023,
+    "ci": [
+     -0.0534,
+     0.0051
+    ],
+    "significant": false,
+    "pairs_significant": "2/9"
+   },
+   {
+    "a": "gpt-oss 20B fine-tuned zero-shot",
+    "b": "gpt-oss 20B Together base zero-shot",
+    "a_mean": 0.6232,
+    "b_mean": 0.6273,
+    "diff": -0.0041,
+    "ci": [
+     -0.0391,
+     0.0295
+    ],
+    "significant": false,
+    "pairs_significant": "0/9"
+   },
+   {
+    "a": "gpt-oss 20B fine-tuned few-shot",
+    "b": "gpt-oss 20B Together base few-shot",
+    "a_mean": 0.6566,
+    "b_mean": 0.6944,
+    "diff": -0.0378,
+    "ci": [
+     -0.0706,
+     -0.0069
+    ],
+    "significant": true,
+    "pairs_significant": "6/9"
+   }
+  ],
+  "Fine-tuned few-shot against fine-tuned zero-shot": [
+   {
+    "a": "Gemma 4 31B fine-tuned few-shot",
+    "b": "Gemma 4 31B fine-tuned zero-shot",
+    "a_mean": 0.8408,
+    "b_mean": 0.7738,
+    "diff": 0.067,
+    "ci": [
+     0.0429,
+     0.0924
+    ],
+    "significant": true,
+    "pairs_significant": "9/9"
+   },
+   {
+    "a": "gpt-oss 120B fine-tuned few-shot",
+    "b": "gpt-oss 120B fine-tuned zero-shot",
+    "a_mean": 0.7119,
+    "b_mean": 0.6693,
+    "diff": 0.0426,
+    "ci": [
+     0.0078,
+     0.0793
+    ],
+    "significant": true,
+    "pairs_significant": "9/9"
+   },
+   {
+    "a": "gpt-oss 20B fine-tuned few-shot",
+    "b": "gpt-oss 20B fine-tuned zero-shot",
+    "a_mean": 0.6566,
+    "b_mean": 0.6232,
+    "diff": 0.0335,
+    "ci": [
+     -0.0022,
+     0.0699
+    ],
+    "significant": false,
+    "pairs_significant": "1/9"
+   }
+  ],
+  "Fine-tuned zero-shot against base few-shot (training data vs 5 retrieved examples)": [
+   {
+    "a": "Gemma 4 31B fine-tuned zero-shot",
+    "b": "Gemma 4 31B Together base few-shot",
+    "a_mean": 0.7738,
+    "b_mean": 0.8283,
+    "diff": -0.0546,
+    "ci": [
+     -0.0785,
+     -0.0315
+    ],
+    "significant": true,
+    "pairs_significant": "9/9"
+   },
+   {
+    "a": "gpt-oss 120B fine-tuned zero-shot",
+    "b": "gpt-oss 120B Together base few-shot",
+    "a_mean": 0.6693,
+    "b_mean": 0.7349,
+    "diff": -0.0656,
+    "ci": [
+     -0.0998,
+     -0.0302
+    ],
+    "significant": true,
+    "pairs_significant": "9/9"
+   },
+   {
+    "a": "gpt-oss 20B fine-tuned zero-shot",
+    "b": "gpt-oss 20B Together base few-shot",
+    "a_mean": 0.6232,
+    "b_mean": 0.6944,
+    "diff": -0.0713,
+    "ci": [
+     -0.1064,
+     -0.0367
+    ],
+    "significant": true,
+    "pairs_significant": "9/9"
+   }
+  ],
+  "Provider: Together base against OpenRouter base": [
+   {
+    "a": "Gemma 4 31B Together base zero-shot",
+    "b": "Gemma 4 31B OpenRouter zero-shot",
+    "a_mean": 0.7577,
+    "b_mean": 0.7521,
+    "diff": 0.0056,
+    "ci": [
+     -0.0056,
+     0.0171
+    ],
+    "significant": false,
+    "pairs_significant": "0/9"
+   },
+   {
+    "a": "Gemma 4 31B Together base few-shot",
+    "b": "Gemma 4 31B OpenRouter few-shot",
+    "a_mean": 0.8283,
+    "b_mean": 0.8329,
+    "diff": -0.0046,
+    "ci": [
+     -0.0125,
+     0.0029
+    ],
+    "significant": false,
+    "pairs_significant": "3/9"
+   },
+   {
+    "a": "gpt-oss 120B Together base zero-shot",
+    "b": "gpt-oss 120B OpenRouter zero-shot",
+    "a_mean": 0.7095,
+    "b_mean": 0.7042,
+    "diff": 0.0053,
+    "ci": [
+     -0.0125,
+     0.0228
+    ],
+    "significant": false,
+    "pairs_significant": "0/9"
+   },
+   {
+    "a": "gpt-oss 120B Together base few-shot",
+    "b": "gpt-oss 120B OpenRouter few-shot",
+    "a_mean": 0.7349,
+    "b_mean": 0.7438,
+    "diff": -0.0089,
+    "ci": [
+     -0.0274,
+     0.0103
+    ],
+    "significant": false,
+    "pairs_significant": "0/9"
+   },
+   {
+    "a": "gpt-oss 20B Together base zero-shot",
+    "b": "gpt-oss 20B OpenRouter zero-shot",
+    "a_mean": 0.6273,
+    "b_mean": 0.6307,
+    "diff": -0.0034,
+    "ci": [
+     -0.0286,
+     0.0207
+    ],
+    "significant": false,
+    "pairs_significant": "0/9"
+   },
+   {
+    "a": "gpt-oss 20B Together base few-shot",
+    "b": "gpt-oss 20B OpenRouter few-shot",
+    "a_mean": 0.6944,
+    "b_mean": 0.6967,
+    "diff": -0.0022,
+    "ci": [
+     -0.023,
+     0.02
+    ],
+    "significant": false,
+    "pairs_significant": "0/9"
+   }
+  ],
+  "Fine-tuned Gemma against the best prompted models": [
+   {
+    "a": "Gemma 4 31B fine-tuned few-shot",
+    "b": "Mistral Large 4 few-shot",
+    "a_mean": 0.8408,
+    "b_mean": 0.8401,
+    "diff": 0.0007,
+    "ci": [
+     -0.0206,
+     0.0206
+    ],
+    "significant": false,
+    "pairs_significant": "0/9"
+   },
+   {
+    "a": "Gemma 4 31B fine-tuned few-shot",
+    "b": "Gemma 4 31B OpenRouter few-shot",
+    "a_mean": 0.8408,
+    "b_mean": 0.8329,
+    "diff": 0.0078,
+    "ci": [
+     -0.0036,
+     0.0191
+    ],
+    "significant": false,
+    "pairs_significant": "2/9"
+   },
+   {
+    "a": "Gemma 4 31B fine-tuned few-shot",
+    "b": "Qwen 3.8 27B few-shot",
+    "a_mean": 0.8408,
+    "b_mean": 0.8241,
+    "diff": 0.0166,
+    "ci": [
+     -0.0037,
+     0.0369
+    ],
+    "significant": false,
+    "pairs_significant": "0/9"
+   }
+  ]
+ }
+}

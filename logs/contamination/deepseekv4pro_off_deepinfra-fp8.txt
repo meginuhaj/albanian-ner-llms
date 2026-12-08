@@ -1,0 +1,49 @@
+{
+  "tag": "deepseekv4pro_off_deepinfra-fp8",
+  "model": "deepseek/deepseek-v4-pro-0813",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "max_tokens": 300,
+  "temperature": 0,
+  "requests": 800,
+  "complete": true,
+  "api_errors": 0,
+  "truncated": 0,
+  "empty_completions": 2,
+  "cells": {
+    "albner_test/general": {
+      "n": 300,
+      "near_verbatim": 13,
+      "exact": 7,
+      "near_verbatim_rate": 0.0433,
+      "mean_distance": 0.6884,
+      "median_distance": 0.7407
+    },
+    "albner_test/guided": {
+      "n": 300,
+      "near_verbatim": 8,
+      "exact": 3,
+      "near_verbatim_rate": 0.0267,
+      "mean_distance": 0.695,
+      "median_distance": 0.7391
+    },
+    "control/general": {
+      "n": 100,
+      "near_verbatim": 1,
+      "exact": 1,
+      "near_verbatim_rate": 0.01,
+      "mean_distance": 0.7093,
+      "median_distance": 0.7447
+    },
+    "control/guided": {
+      "n": 100,
+      "near_verbatim": 3,
+      "exact": 2,
+      "near_verbatim_rate": 0.03,
+      "mean_distance": 0.7211,
+      "median_distance": 0.7656
+    }
+  },
+  "cost_usd": 0.124052,
+  "elapsed_s": 411.1
+}

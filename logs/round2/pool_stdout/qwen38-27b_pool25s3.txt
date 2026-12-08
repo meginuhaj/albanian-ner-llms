@@ -1,0 +1,84 @@
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] model=qwen/qwen3.8-27b pin=deepinfra/fp8 reasoning=off max_tokens=1000 sentences=300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 25/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 50/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 75/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 100/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 125/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 150/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 175/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 200/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 225/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 250/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 275/300
+[qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3] 300/300
+{
+  "tag": "qwen38-27b_fewshot_test_off_deepinfra-fp8_r1_pool25s3",
+  "model": "qwen/qwen3.8-27b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7579,
+  "macro_f1": 0.7248,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 270840,
+  "completion_tokens": 10211,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.059772,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.1992,
+  "median_latency_s": 1.234,
+  "elapsed_s": 87.9,
+  "pool": 25,
+  "pool_seed": 3,
+  "pool_ids": [
+    6,
+    33,
+    66,
+    98,
+    119,
+    121,
+    132,
+    189,
+    203,
+    240,
+    242,
+    243,
+    276,
+    278,
+    281,
+    282,
+    297,
+    303,
+    309,
+    310,
+    320,
+    367,
+    428,
+    465,
+    468
+  ]
+}
+              precision    recall  f1-score   support
+
+         LOC       0.88      0.87      0.87       206
+        MISC       0.64      0.36      0.46       177
+         ORG       0.68      0.58      0.63        62
+         PER       0.96      0.93      0.94       139
+
+   micro avg       0.83      0.70      0.76       584
+   macro avg       0.79      0.68      0.72       584
+weighted avg       0.80      0.70      0.74       584
+

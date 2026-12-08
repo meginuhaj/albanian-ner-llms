@@ -1,0 +1,15 @@
+Reasoning effort for a second model (6 Dec): gpt-oss-20b few-shot at high against low,
+2000 resamples, seed 42. * = 95% CI excludes 0.
+
+gpt-oss 20B low    F1 0.697 (0.688-0.703)  cost/1000 $0.044  median latency 1.6s  truncated 0  invalid JSON 0  reasoning tokens/run 28,396
+gpt-oss 20B high   F1 0.664 (0.658-0.672)  cost/1000 $0.862  median latency 6.9s  truncated 114  invalid JSON 114  reasoning tokens/run 1,420,962
+gpt-oss 120B low   F1 0.744 (0.742-0.745)  cost/1000 $0.050  median latency 4.4s  truncated 0  invalid JSON 0  reasoning tokens/run 19,212
+gpt-oss 120B high  F1 0.786 (0.779-0.793)  cost/1000 $0.280  median latency 17.3s  truncated 7  invalid JSON 7  reasoning tokens/run 352,553
+
+  gpt-oss 20B high   vs gpt-oss 20B low    -0.033 [-0.068, +0.005]   pairs 0/9
+  gpt-oss 20B high   vs XLM-R large        -0.123 [-0.165, -0.084]*  pairs 9/9
+  gpt-oss 20B high   vs XLM-R base         -0.114 [-0.153, -0.074]*  pairs 9/9
+  gpt-oss 20B high   vs gpt-oss 120B low   -0.080 [-0.117, -0.044]*  pairs 9/9
+  gpt-oss 20B high   vs gpt-oss 120B high  -0.122 [-0.158, -0.088]*  pairs 9/9
+  gpt-oss 20B high   vs Gemma 4 31B        -0.169 [-0.206, -0.136]*  pairs 9/9
+  gpt-oss 20B high   vs Qwen 3.8 27B       -0.160 [-0.198, -0.126]*  pairs 9/9

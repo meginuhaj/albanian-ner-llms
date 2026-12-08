@@ -1,0 +1,40 @@
+{
+  "tag": "gptoss120b_fewshot_test_low_nebius-fp4_r1",
+  "model": "openai/gpt-oss-120b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "nebius/fp4",
+  "reasoning": "low",
+  "run": 1,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7352,
+  "macro_f1": 0.7336,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "Nebius": 300
+  },
+  "prompt_tokens": 275450,
+  "completion_tokens": 36114,
+  "reasoning_tokens": 18803,
+  "cost_usd": 0.060094,
+  "cost_per_1000_sentences_usd": 0.2003,
+  "median_latency_s": 0.812,
+  "elapsed_s": 101.7
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.83      0.82      0.82       206
+        MISC       0.56      0.45      0.50       177
+         ORG       0.82      0.66      0.73        62
+         PER       0.88      0.88      0.88       139
+
+   micro avg       0.77      0.70      0.74       584
+   macro avg       0.77      0.70      0.73       584
+weighted avg       0.76      0.70      0.73       584

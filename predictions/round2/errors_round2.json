@@ -1,0 +1,362 @@
+[
+ {
+  "label": "Mistral Large 4 FS",
+  "runs": 3,
+  "micro_f1": 0.840097,
+  "correct": 487.7,
+  "wrong type": 14.3,
+  "wrong boundary": 49.7,
+  "missed": 32.3,
+  "hallucinated": 30.0,
+  "recall_seen": 0.934694,
+  "recall_unseen": 0.763029,
+  "type_f1": {
+   "PER": 0.926158,
+   "LOC": 0.915758,
+   "ORG": 0.756338,
+   "MISC": 0.70843
+  },
+  "misc_outcomes": {
+   "correct": 122.7,
+   "wrong type": 7.3,
+   "wrong boundary": 25.0,
+   "missed": 22.0
+  }
+ },
+ {
+  "label": "Gemma 4 31B FS",
+  "runs": 3,
+  "micro_f1": 0.832944,
+  "correct": 473.7,
+  "wrong type": 17.0,
+  "wrong boundary": 47.0,
+  "missed": 46.3,
+  "hallucinated": 18.7,
+  "recall_seen": 0.914286,
+  "recall_unseen": 0.73648,
+  "type_f1": {
+   "PER": 0.947751,
+   "LOC": 0.901934,
+   "ORG": 0.739016,
+   "MISC": 0.67494
+  },
+  "misc_outcomes": {
+   "correct": 108.7,
+   "wrong type": 8.0,
+   "wrong boundary": 24.0,
+   "missed": 36.3
+  }
+ },
+ {
+  "label": "Qwen 3.8 27B FS",
+  "runs": 3,
+  "micro_f1": 0.824127,
+  "correct": 460.0,
+  "wrong type": 16.0,
+  "wrong boundary": 50.3,
+  "missed": 57.7,
+  "hallucinated": 13.0,
+  "recall_seen": 0.887075,
+  "recall_unseen": 0.715831,
+  "type_f1": {
+   "PER": 0.951453,
+   "LOC": 0.897829,
+   "ORG": 0.703744,
+   "MISC": 0.659707
+  },
+  "misc_outcomes": {
+   "correct": 105.3,
+   "wrong type": 5.0,
+   "wrong boundary": 26.0,
+   "missed": 40.7
+  }
+ },
+ {
+  "label": "DeepSeek V4 Pro FS",
+  "runs": 3,
+  "micro_f1": 0.821251,
+  "correct": 466.3,
+  "wrong type": 14.0,
+  "wrong boundary": 48.7,
+  "missed": 55.0,
+  "hallucinated": 24.7,
+  "recall_seen": 0.907483,
+  "recall_unseen": 0.719764,
+  "type_f1": {
+   "PER": 0.934886,
+   "LOC": 0.913875,
+   "ORG": 0.705143,
+   "MISC": 0.638959
+  },
+  "misc_outcomes": {
+   "correct": 102.7,
+   "wrong type": 8.0,
+   "wrong boundary": 26.7,
+   "missed": 39.7
+  }
+ },
+ {
+  "label": "gpt-oss 120B FS low",
+  "runs": 3,
+  "micro_f1": 0.743811,
+  "correct": 415.7,
+  "wrong type": 21.7,
+  "wrong boundary": 67.3,
+  "missed": 79.3,
+  "hallucinated": 35.0,
+  "recall_seen": 0.831293,
+  "recall_unseen": 0.625369,
+  "type_f1": {
+   "PER": 0.884058,
+   "LOC": 0.821441,
+   "ORG": 0.719764,
+   "MISC": 0.525155
+  },
+  "misc_outcomes": {
+   "correct": 82.0,
+   "wrong type": 6.0,
+   "wrong boundary": 30.7,
+   "missed": 58.3
+  }
+ },
+ {
+  "label": "gpt-oss 120B FS high",
+  "runs": 3,
+  "micro_f1": 0.785887,
+  "correct": 442.3,
+  "wrong type": 18.3,
+  "wrong boundary": 59.7,
+  "missed": 63.7,
+  "hallucinated": 28.7,
+  "recall_seen": 0.853061,
+  "recall_unseen": 0.688299,
+  "type_f1": {
+   "PER": 0.900925,
+   "LOC": 0.867859,
+   "ORG": 0.690302,
+   "MISC": 0.619859
+  },
+  "misc_outcomes": {
+   "correct": 101.7,
+   "wrong type": 8.3,
+   "wrong boundary": 28.3,
+   "missed": 38.7
+  }
+ },
+ {
+  "label": "gpt-oss 20B FS",
+  "runs": 3,
+  "micro_f1": 0.696668,
+  "correct": 400.0,
+  "wrong type": 33.7,
+  "wrong boundary": 80.7,
+  "missed": 69.7,
+  "hallucinated": 59.3,
+  "recall_seen": 0.8,
+  "recall_unseen": 0.60177,
+  "type_f1": {
+   "PER": 0.857819,
+   "LOC": 0.803595,
+   "ORG": 0.679012,
+   "MISC": 0.431385
+  },
+  "misc_outcomes": {
+   "correct": 72.3,
+   "wrong type": 8.7,
+   "wrong boundary": 44.3,
+   "missed": 51.7
+  }
+ },
+ {
+  "label": "Mistral Large 4 ZS",
+  "runs": 3,
+  "micro_f1": 0.767466,
+  "correct": 443.3,
+  "wrong type": 16.0,
+  "wrong boundary": 66.7,
+  "missed": 58.0,
+  "hallucinated": 48.0,
+  "recall_seen": 0.870748,
+  "recall_unseen": 0.678466,
+  "type_f1": {
+   "PER": 0.904787,
+   "LOC": 0.874581,
+   "ORG": 0.690521,
+   "MISC": 0.532692
+  },
+  "misc_outcomes": {
+   "correct": 87.0,
+   "wrong type": 12.0,
+   "wrong boundary": 34.7,
+   "missed": 43.3
+  }
+ },
+ {
+  "label": "Gemma 4 31B ZS",
+  "runs": 3,
+  "micro_f1": 0.752095,
+  "correct": 404.0,
+  "wrong type": 24.3,
+  "wrong boundary": 51.3,
+  "missed": 104.3,
+  "hallucinated": 14.7,
+  "recall_seen": 0.780952,
+  "recall_unseen": 0.627335,
+  "type_f1": {
+   "PER": 0.913963,
+   "LOC": 0.880952,
+   "ORG": 0.618106,
+   "MISC": 0.419126
+  },
+  "misc_outcomes": {
+   "correct": 54.0,
+   "wrong type": 14.0,
+   "wrong boundary": 23.7,
+   "missed": 85.3
+  }
+ },
+ {
+  "label": "Mistral Small 3.2 FS",
+  "runs": 3,
+  "micro_f1": 0.698267,
+  "correct": 434.7,
+  "wrong type": 24.7,
+  "wrong boundary": 87.0,
+  "missed": 37.7,
+  "hallucinated": 124.3,
+  "recall_seen": 0.885714,
+  "recall_unseen": 0.642085,
+  "type_f1": {
+   "PER": 0.832932,
+   "LOC": 0.842341,
+   "ORG": 0.63481,
+   "MISC": 0.489187
+  },
+  "misc_outcomes": {
+   "correct": 105.3,
+   "wrong type": 8.7,
+   "wrong boundary": 43.0,
+   "missed": 20.0
+  }
+ },
+ {
+  "label": "Qwen 2.5 72B FS",
+  "runs": 3,
+  "micro_f1": 0.66612,
+  "correct": 395.7,
+  "wrong type": 17.3,
+  "wrong boundary": 104.0,
+  "missed": 67.0,
+  "hallucinated": 92.3,
+  "recall_seen": 0.759184,
+  "recall_unseen": 0.618486,
+  "type_f1": {
+   "PER": 0.824888,
+   "LOC": 0.733854,
+   "ORG": 0.642333,
+   "MISC": 0.45147
+  },
+  "misc_outcomes": {
+   "correct": 76.0,
+   "wrong type": 9.3,
+   "wrong boundary": 47.3,
+   "missed": 44.3
+  }
+ },
+ {
+  "label": "Llama 3.1 8B FS",
+  "runs": 3,
+  "micro_f1": 0.358723,
+  "correct": 305.3,
+  "wrong type": 37.0,
+  "wrong boundary": 169.7,
+  "missed": 72.0,
+  "hallucinated": 609.3,
+  "recall_seen": 0.677551,
+  "recall_unseen": 0.411013,
+  "type_f1": {
+   "PER": 0.415128,
+   "LOC": 0.582715,
+   "ORG": 0.173564,
+   "MISC": 0.163637
+  },
+  "misc_outcomes": {
+   "correct": 48.0,
+   "wrong type": 23.0,
+   "wrong boundary": 64.7,
+   "missed": 41.3
+  }
+ },
+ {
+  "label": "Hermes 3 405B FS (earlier)",
+  "runs": 1,
+  "micro_f1": 0.773109,
+  "correct": 460.0,
+  "wrong type": 14.0,
+  "wrong boundary": 75.0,
+  "missed": 35.0,
+  "hallucinated": 67.0,
+  "recall_seen": 0.881633,
+  "recall_unseen": 0.719764,
+  "type_f1": {
+   "PER": 0.900709,
+   "LOC": 0.873786,
+   "ORG": 0.716667,
+   "MISC": 0.585106
+  },
+  "misc_outcomes": {
+   "correct": 110.0,
+   "wrong type": 3.0,
+   "wrong boundary": 38.0,
+   "missed": 26.0
+  }
+ },
+ {
+  "label": "XLM-R large (3 seeds)",
+  "runs": 3,
+  "micro_f1": 0.78704,
+  "correct": 460.3,
+  "wrong type": 12.7,
+  "wrong boundary": 66.7,
+  "missed": 44.3,
+  "hallucinated": 50.3,
+  "recall_seen": 0.919728,
+  "recall_unseen": 0.693215,
+  "type_f1": {
+   "PER": 0.936614,
+   "LOC": 0.896144,
+   "ORG": 0.585751,
+   "MISC": 0.606248
+  },
+  "misc_outcomes": {
+   "correct": 106.7,
+   "wrong type": 5.0,
+   "wrong boundary": 35.3,
+   "missed": 30.0
+  }
+ },
+ {
+  "label": "XLM-R base (3 seeds)",
+  "runs": 3,
+  "micro_f1": 0.77776,
+  "correct": 462.3,
+  "wrong type": 24.3,
+  "wrong boundary": 64.7,
+  "missed": 32.7,
+  "hallucinated": 59.0,
+  "recall_seen": 0.911565,
+  "recall_unseen": 0.705015,
+  "type_f1": {
+   "PER": 0.903614,
+   "LOC": 0.868409,
+   "ORG": 0.616234,
+   "MISC": 0.62606
+  },
+  "misc_outcomes": {
+   "correct": 112.0,
+   "wrong type": 9.3,
+   "wrong boundary": 31.3,
+   "missed": 24.3
+  }
+ }
+]

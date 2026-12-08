@@ -1,0 +1,71 @@
+{
+  "tag": "gemma4-31b_fewshot_test_off_deepinfra-fp8_r1_pool25s3",
+  "model": "google/gemma-4-31b-it",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "deepinfra/fp8",
+  "reasoning": "off",
+  "run": 1,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7819,
+  "macro_f1": 0.7541,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "DeepInfra": 300
+  },
+  "prompt_tokens": 288108,
+  "completion_tokens": 11198,
+  "reasoning_tokens": 0,
+  "cost_usd": 0.062101,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.207,
+  "median_latency_s": 1.756,
+  "elapsed_s": 149.7,
+  "pool": 25,
+  "pool_seed": 3,
+  "pool_ids": [
+    6,
+    33,
+    66,
+    98,
+    119,
+    121,
+    132,
+    189,
+    203,
+    240,
+    242,
+    243,
+    276,
+    278,
+    281,
+    282,
+    297,
+    303,
+    309,
+    310,
+    320,
+    367,
+    428,
+    465,
+    468
+  ]
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.87      0.89      0.88       206
+        MISC       0.70      0.44      0.54       177
+         ORG       0.75      0.61      0.67        62
+         PER       0.89      0.95      0.92       139
+
+   micro avg       0.83      0.74      0.78       584
+   macro avg       0.80      0.72      0.75       584
+weighted avg       0.81      0.74      0.77       584

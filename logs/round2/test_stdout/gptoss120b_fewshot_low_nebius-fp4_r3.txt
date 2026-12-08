@@ -1,0 +1,53 @@
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] model=openai/gpt-oss-120b pin=nebius/fp4 reasoning=low max_tokens=16000 sentences=300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 25/300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 50/300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 75/300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 100/300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 125/300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 150/300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 175/300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 200/300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 225/300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 250/300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 275/300
+[gptoss120b_fewshot_test_low_nebius-fp4_r3] 300/300
+{
+  "tag": "gptoss120b_fewshot_test_low_nebius-fp4_r3",
+  "model": "openai/gpt-oss-120b",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "nebius/fp4",
+  "reasoning": "low",
+  "run": 3,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.7547,
+  "macro_f1": 0.7448,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "providers": {
+    "Nebius": 300
+  },
+  "prompt_tokens": 275450,
+  "completion_tokens": 37268,
+  "reasoning_tokens": 19498,
+  "cost_usd": 0.057915,
+  "cost_per_1000_sentences_usd": 0.1931,
+  "median_latency_s": 0.858,
+  "elapsed_s": 102.0
+}
+              precision    recall  f1-score   support
+
+         LOC       0.84      0.84      0.84       206
+        MISC       0.60      0.47      0.53       177
+         ORG       0.80      0.63      0.70        62
+         PER       0.91      0.91      0.91       139
+
+   micro avg       0.79      0.72      0.75       584
+   macro avg       0.78      0.71      0.74       584
+weighted avg       0.78      0.72      0.75       584
+

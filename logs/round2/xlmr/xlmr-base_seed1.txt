@@ -1,0 +1,31 @@
+{
+  "tag": "xlmr-base_seed1",
+  "model": "xlm-roberta-base",
+  "seed": 1,
+  "device": "cpu",
+  "best_checkpoint": "../models/xlmr_model/seeds/xlmr-base_seed1/checkpoint-320",
+  "epochs_run": 13.0,
+  "dev_micro_f1": 0.8159,
+  "micro_f1": 0.7692,
+  "macro_f1": 0.7438,
+  "train_minutes": 22.8,
+  "hyperparameters": {
+    "lr": 2e-05,
+    "batch": 16,
+    "max_epochs": 20,
+    "warmup_steps": 64,
+    "weight_decay": 0.01,
+    "early_stopping_patience": 3
+  }
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.86      0.88      0.87       206
+        MISC       0.60      0.59      0.59       177
+         ORG       0.69      0.55      0.61        62
+         PER       0.87      0.94      0.90       139
+
+   micro avg       0.77      0.77      0.77       584
+   macro avg       0.75      0.74      0.74       584
+weighted avg       0.76      0.77      0.77       584

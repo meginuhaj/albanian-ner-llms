@@ -1,0 +1,42 @@
+{
+  "tag": "gptoss20b-ft_fewshot_test_low_together-dedicated_r2",
+  "model": "alexthomo/albner-gptoss20b-ft",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "together/dedicated",
+  "reasoning": "low",
+  "run": 2,
+  "max_tokens": 16000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.6577,
+  "macro_f1": 0.6527,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "Together (dedicated)": 300
+  },
+  "prompt_tokens": 276050,
+  "completion_tokens": 12923,
+  "reasoning_tokens": 0,
+  "cost_usd": 0,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.0,
+  "median_latency_s": 0.466,
+  "elapsed_s": 302.4
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.82      0.82      0.82       206
+        MISC       0.39      0.44      0.42       177
+         ORG       0.63      0.60      0.61        62
+         PER       0.75      0.78      0.77       139
+
+   micro avg       0.64      0.67      0.66       584
+   macro avg       0.65      0.66      0.65       584
+weighted avg       0.65      0.67      0.66       584

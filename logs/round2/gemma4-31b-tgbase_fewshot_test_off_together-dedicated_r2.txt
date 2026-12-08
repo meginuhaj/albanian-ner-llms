@@ -1,0 +1,42 @@
+{
+  "tag": "gemma4-31b-tgbase_fewshot_test_off_together-dedicated_r2",
+  "model": "alexthomo/albner-gemma4-31b-base",
+  "mode": "fewshot",
+  "split": "test",
+  "pin": "together/dedicated",
+  "reasoning": "off",
+  "run": 2,
+  "max_tokens": 1000,
+  "temperature": 0,
+  "sentences": 300,
+  "micro_f1": 0.8288,
+  "macro_f1": 0.8124,
+  "complete": true,
+  "api_errors": 0,
+  "retried_requests": 0,
+  "json_failures": 0,
+  "truncated": 0,
+  "backend_error_replies": 0,
+  "providers": {
+    "Together (dedicated)": 300
+  },
+  "prompt_tokens": 310565,
+  "completion_tokens": 12184,
+  "reasoning_tokens": 0,
+  "cost_usd": 0,
+  "failed_attempt_cost_usd": 0,
+  "cost_per_1000_sentences_usd": 0.0,
+  "median_latency_s": 1.529,
+  "elapsed_s": 24.6
+}
+
+              precision    recall  f1-score   support
+
+         LOC       0.89      0.91      0.90       206
+        MISC       0.73      0.60      0.66       177
+         ORG       0.81      0.68      0.74        62
+         PER       0.93      0.98      0.95       139
+
+   micro avg       0.85      0.81      0.83       584
+   macro avg       0.84      0.79      0.81       584
+weighted avg       0.84      0.81      0.82       584
