@@ -6,6 +6,7 @@ Writes three files in paper/tables/, each \\input by main.tex:
   repro.tex    gpt-oss 120B on five backends and unpinned, plus unpinned vs pinned for
                Gemma 4 and DeepSeek V4, with bootstrap differences against the pinned bf16 run
   errors.tex   error types, recall on seen and unseen entities, and F1 per entity type
+Best values in results.tex and errors.tex are set in bold by bold_best().
 Reads predictions/round2/*.json, predictions/round2/bootstrap_round2.json (from
 bootstrap_round2.py) and predictions/round2/errors_round2.json (analyze_round2_errors.py).
 
@@ -47,6 +48,28 @@ def f3(x):
 def cell(cs):
     m, lo, hi = stats(cs)
     return f"{f3(m)} {{\\scriptsize({f3(lo)}--{f3(hi)})}}"
+
+
+def bold_best(rows, best):
+    """Bold the best value in each column given by best ({column index: max or min}), ties
+    included. Rows with a multicolumn cell (XLM-R in Table 1) are left out of the comparison
+    and are asserted not to beat the bolded value."""
+    def num(c):
+        c = c.strip().rstrip("\\").strip().split(" ")[0]
+        return None if c in ("", "---") else float(c)
+    data = [i for i, r in enumerate(rows) if "&" in r and "multicolumn" not in r]
+    cells = {i: rows[i].split(" & ") for i in data}
+    for col, f in best.items():
+        vals = [num(cells[i][col]) for i in data]
+        b = f(v for v in vals if v is not None)
+        for i, v in zip(data, vals):
+            if v == b:
+                c = cells[i][col]
+                lead = c.strip().rstrip("\\").strip().split(" ")[0]
+                cells[i][col] = c.replace(lead, f"\\textbf{{{lead}}}", 1)
+    for i in data:
+        rows[i] = " & ".join(cells[i])
+    return rows
 
 
 def money(x):
@@ -93,13 +116,16 @@ h_fs_ma = single_f1("../predictions/step4_predictions/preds_fewshot_llama405b.js
 q7_zs = single_f1("../predictions/step4_predictions/preds_qwen7b.json")
 q7_fs = single_f1("../predictions/step4_predictions/preds_fewshot_qwen7b.json")
 q7_fs_ma = single_f1("../predictions/step4_predictions/preds_fewshot_qwen7b.json", "macro")
-rows.append(f"         & Hermes 3 405B$^\\dagger$ & {f3(h_zs)} & {f3(h_fs)} & {f3(h_fs_ma)} & --- \\\\")
-rows.append(f"         & Qwen2.5 7B$^\\dagger$ & {f3(q7_zs)} & {f3(q7_fs)} & {f3(q7_fs_ma)} & --- \\\\")
+rows.append(f"         & Hermes 3 405B\\smash{{$^\\dagger$}} & {f3(h_zs)} & {f3(h_fs)} & {f3(h_fs_ma)} & --- \\\\")
+rows.append(f"         & Qwen2.5 7B\\smash{{$^\\dagger$}} & {f3(q7_zs)} & {f3(q7_fs)} & {f3(q7_fs_ma)} & --- \\\\")
 rows.append("\\midrule")
 for label, size in (("XLM-R large", "large"), ("XLM-R base", "base")):
     cs = [exact(json.load(open(f))) for f in sorted(glob.glob(f"{P2}/xlmr/xlmr-{size}_seed[123].json"))]
     assert len(cs) == 3
     rows.append(f"{'Fine-tuned' if size == 'large' else '':10s} & {label} & \\multicolumn{{2}}{{c}}{{{cell(cs)}}} & {f3(stats(cs, 'macro_f1')[0])} & --- \\\\")
+rows = bold_best(rows, {2: max, 3: max, 4: max})
+assert all(stats([exact(json.load(open(f))) for f in glob.glob(f"{P2}/xlmr/xlmr-{s}_seed[123].json")], k)[0] < 0.827
+           for s in ("large", "base") for k in ("micro_f1", "macro_f1"))  # XLM-R below the bolded values
 tex = r"""\begin{table}[t]
 \caption{Test results (300 sentences). Micro F1: mean of three pinned runs, range in
 parentheses; for XLM-R, mean and range of three seeds. Cost in US dollars per 1,000 sentences,
@@ -107,7 +133,7 @@ few-shot. $^\dagger$No longer served; single unpinned run from the first study.}
 \label{tab:results}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.9}
 \begin{tabular}{@{}llcccr@{}}
 \toprule
  & Model & Zero-shot & Few-shot & Macro F1 & Cost \\
@@ -163,7 +189,7 @@ open(f"{OUT}/repro.tex", "w").write(tex)
 ERR = {r["label"]: r for r in json.load(open(f"{P2}/errors_round2.json"))}
 SHOW = [("Mistral Large 4", "Mistral Large 4 FS"), ("Gemma 4 31B", "Gemma 4 31B FS"), ("Qwen3.8 27B", "Qwen 3.8 27B FS"),
         ("DeepSeek V4 Pro", "DeepSeek V4 Pro FS"), ("gpt-oss-120b (high)", "gpt-oss 120B FS high"),
-        ("Hermes 3 405B$^\\dagger$", "Hermes 3 405B FS (earlier)"), ("XLM-R large", "XLM-R large (3 seeds)"),
+        ("Hermes 3 405B\\smash{$^\\dagger$}", "Hermes 3 405B FS (earlier)"), ("XLM-R large", "XLM-R large (3 seeds)"),
         ("XLM-R base", "XLM-R base (3 seeds)")]
 rows = []
 for label, key in SHOW:
@@ -173,6 +199,7 @@ for label, key in SHOW:
                 + " & ".join(f3(r["type_f1"][t]) for t in ("PER", "LOC", "ORG", "MISC")) + " \\\\")
     if label == "gpt-oss-120b (high)":
         rows.append("\\midrule")
+rows = bold_best(rows, {1: max, 2: min, 3: min, 4: min, 5: min, 6: max, 7: max, 8: max, 9: max, 10: max, 11: max})
 tex = r"""\begin{table}[t]
 \caption{Errors over the 584 gold entities (LLMs few-shot; means over runs or seeds):
 correct, wrong type, wrong boundary and missed entities, and spurious spans (predicted

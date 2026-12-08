@@ -1,5 +1,6 @@
-"""Figures for the AINA 2027 paper (page plan): grayscale, sized for the
-single-column svproc text block (about 12 cm wide).
+"""Figures for the AINA 2027 paper (page plan): colour-blind-safe blue and
+orange that also read in grayscale, sized for the single-column svproc text block
+(about 12 cm wide).
 
 Figure 1, accuracy against cost: few-shot micro F1 (mean of 3 pinned runs, bar = lowest to
 highest run) against cost per 1,000 test sentences (log scale), one point per model. The
@@ -29,6 +30,9 @@ os.makedirs(OUT, exist_ok=True)
 # Springer: figure lettering "optimum size 8-12 points". Figures are drawn at the width
 # they are printed (0.9 x 12.2 cm text width = 4.32 in), so sizes in the file are sizes on paper.
 W = 0.9 * 12.2 / 2.54
+# Colours (colour-blind safe pair, checked with a palette validator); shapes and line styles
+# carry the same distinctions, so the figures still read in grayscale print.
+NEW, XLMR, OLD = "#257de0", "#f47230", "0.45"
 FS = 8  # smallest lettering, in points
 plt.rcParams.update({"font.family": "serif", "font.size": FS, "axes.linewidth": 0.6,
                      "xtick.major.width": 0.6, "ytick.major.width": 0.6, "pdf.fonttype": 42})
@@ -74,16 +78,18 @@ def xlmr(size):
 
 fig, ax = plt.subplots(figsize=(W, 2.6))
 (lm, llo, lhi), (bm, blo, bhi) = xlmr("large"), xlmr("base")
-ax.axhspan(llo, lhi, color="0.93", zorder=0, lw=0)  # range of the 3 large seeds
-ax.axhline(lm, color="0.4", ls="--", lw=0.8, zorder=1,
+ax.axhspan(llo, lhi, color=XLMR, alpha=0.13, zorder=0, lw=0,
+           label="XLM-R large, range of 3 seeds")  # range of the 3 large seeds
+ax.axhline(lm, color=XLMR, ls="--", lw=0.9, zorder=1,
            label="XLM-R large, fine-tuned")
-ax.axhline(bm, color="0.4", ls=":", lw=0.9, zorder=1, label="XLM-R base, fine-tuned")
+ax.axhline(bm, color=XLMR, ls=":", lw=1.0, zorder=1, label="XLM-R base, fine-tuned")
 
 for p in pts:
+    col = OLD if p["old"] else NEW
     ax.errorbar(p["cost"], p["f1"], yerr=[[p["f1"] - p["lo"]], [p["hi"] - p["f1"]]], fmt="none",
-                ecolor="0.4", elinewidth=0.6, capsize=0, zorder=2)
+                ecolor=col, elinewidth=0.6, capsize=0, zorder=2)
     ax.plot(p["cost"], p["f1"], marker="o" if not p["old"] else "s", ms=4.5,
-            mfc="black" if not p["old"] else "white", mec="black", mew=0.8, ls="none", zorder=3)
+            mfc=NEW if not p["old"] else "white", mec=col, mew=0.8, ls="none", zorder=3)
 
 # cost frontier: sort by cost, keep each model that beats every cheaper one
 front, best = [], -1
@@ -91,7 +97,8 @@ for p in sorted(pts, key=lambda q: q["cost"]):
     if p["f1"] > best:
         front.append(p)
         best = p["f1"]
-ax.plot([p["cost"] for p in front], [p["f1"] for p in front], color="black", lw=0.8, zorder=2)
+ax.plot([p["cost"] for p in front], [p["f1"] for p in front], color="0.25", lw=0.8, zorder=2,
+        label="best accuracy for the cost")
 
 OFFSET = {  # label placement (points), set by eye after rendering
     "Mistral Large 4": (-4, 6, "right"), "Gemma 4 31B": (-4, 7, "right"), "Qwen3.8 27B": (4, -4, "left"),
@@ -115,8 +122,8 @@ ax.grid(True, which="major", color="0.88", lw=0.4)
 ax.set_axisbelow(True)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
-ax.plot([], [], marker="o", ms=4, mfc="black", mec="black", ls="none", label="2025–26 models")
-ax.plot([], [], marker="s", ms=4, mfc="white", mec="black", ls="none", label="earlier models")
+ax.plot([], [], marker="o", ms=4, mfc=NEW, mec=NEW, ls="none", label="2025–26 models")
+ax.plot([], [], marker="s", ms=4, mfc="white", mec=OLD, ls="none", label="earlier models")
 ax.legend(loc="lower right", fontsize=FS, frameon=False, handletextpad=0.4, handlelength=2.2,
           borderaxespad=0.2)
 fig.tight_layout(pad=0.3)
@@ -131,17 +138,19 @@ BACKENDS = [  # label, pattern
     ("Cerebras\nfp16", "gptoss120b_fewshot_test_low_cerebras-fp16"),
     ("CoreWeave\nfp4", "gptoss120b_fewshot_test_low_coreweave-fp4"),
     ("Nebius\nfp4", "gptoss120b_fewshot_test_low_nebius-fp4"),
-    ("Venice\nint4", "gptoss120b_fewshot_test_low_venice-int4"),
+    ("Venice\nint4", "gptoss120b_fewshot_test_low_venice-int4"),  # 15 invalid answers (logs)
     ("unpinned", "gptoss120b_fewshot_test_low_unpinned"),
 ]
 fig, ax = plt.subplots(figsize=(W, 1.85))
 for i, (label, pat) in enumerate(BACKENDS):
     f1 = [x["micro_f1"] for x in runs(pat)]
     ax.plot([i - 0.18, i + 0.18], [mean(f1)] * 2, color="black", lw=1.2, zorder=3)
-    ax.plot([i] * 3, f1, marker="o", ms=3.5, mfc="white", mec="black", mew=0.7, ls="none", zorder=4)
+    ax.plot([i] * 3, f1, marker="o", ms=3.5, mfc="white", mec=NEW, mew=0.8, ls="none", zorder=4)
     ax.annotate(f"{mean(f1):.3f}", (i, max(f1)), xytext=(0, 5), textcoords="offset points",
                 ha="center", fontsize=FS)
 ax.axvline(len(BACKENDS) - 1.5, color="0.7", lw=0.5, ls=":")
+ref = mean([x["micro_f1"] for x in runs(BACKENDS[0][1])])
+ax.axhline(ref, color="0.55", lw=0.6, ls="--", zorder=1)  # bf16 reference mean
 ax.set_xticks(range(len(BACKENDS)))
 ax.set_xticklabels([b[0] for b in BACKENDS], fontsize=FS)
 ax.set_xlim(-0.5, len(BACKENDS) - 0.5)
