@@ -72,7 +72,7 @@ def xlmr(size):
     return mean(f1), min(f1), max(f1)
 
 
-fig, ax = plt.subplots(figsize=(W, 3.25))
+fig, ax = plt.subplots(figsize=(W, 2.6))
 (lm, llo, lhi), (bm, blo, bhi) = xlmr("large"), xlmr("base")
 ax.axhspan(llo, lhi, color="0.93", zorder=0, lw=0)  # range of the 3 large seeds
 ax.axhline(lm, color="0.4", ls="--", lw=0.8, zorder=1,
@@ -94,7 +94,7 @@ for p in sorted(pts, key=lambda q: q["cost"]):
 ax.plot([p["cost"] for p in front], [p["f1"] for p in front], color="black", lw=0.8, zorder=2)
 
 OFFSET = {  # label placement (points), set by eye after rendering
-    "Mistral Large 4": (-4, 6, "right"), "Gemma 4 31B": (-4, 7, "right"), "Qwen3.8 27B": (4, -7, "left"),
+    "Mistral Large 4": (-4, 6, "right"), "Gemma 4 31B": (-4, 7, "right"), "Qwen3.8 27B": (4, -4, "left"),
     "DeepSeek V4 Pro": (6, 0, "left"), "gpt-oss-120b": (5, -3, "left"), "gpt-oss-120b (high)": (5, -6, "left"),
     "gpt-oss-20b": (4, -11, "left"), "Mistral Small 3.2": (5, 2, "left"), "Qwen2.5 72B": (5, -3, "left"),
     "Llama 3.1 8B": (5, -3, "left"),
@@ -134,7 +134,7 @@ BACKENDS = [  # label, pattern
     ("Venice\nint4", "gptoss120b_fewshot_test_low_venice-int4"),
     ("unpinned", "gptoss120b_fewshot_test_low_unpinned"),
 ]
-fig, ax = plt.subplots(figsize=(W, 2.45))
+fig, ax = plt.subplots(figsize=(W, 1.85))
 for i, (label, pat) in enumerate(BACKENDS):
     f1 = [x["micro_f1"] for x in runs(pat)]
     ax.plot([i - 0.18, i + 0.18], [mean(f1)] * 2, color="black", lw=1.2, zorder=3)

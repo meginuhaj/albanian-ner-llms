@@ -106,7 +106,7 @@ parentheses; for XLM-R, mean and range of three seeds. Cost in US dollars per 1,
 few-shot. $^\dagger$No longer served; single unpinned run from the first study.}
 \label{tab:results}
 \centering
-\small
+\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llcccr@{}}
 \toprule
@@ -182,7 +182,7 @@ $^\dagger$Single run from the first study.}
 \label{tab:errors}
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.9}
 \begin{tabular}{@{}lrrrrrcccccc@{}}
 \toprule
  & \multicolumn{5}{c}{Gold entities and spurious spans} & \multicolumn{2}{c}{Recall} & \multicolumn{4}{c}{F1 by type} \\
