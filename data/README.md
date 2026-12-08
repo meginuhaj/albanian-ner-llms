@@ -2,7 +2,7 @@
 
 | File | Contents | Source | Licence |
 |---|---|---|---|
-| `train.txt`, `dev.txt`, `test.txt` | AlbNER, official splits (500 / 100 / 300 sentences), CoNLL format, as used in the paper | Çano, *AlbNER: A Corpus for Named Entity Recognition in Albanian*, 2023, [arXiv:2309.08741](https://arxiv.org/abs/2309.08741) | CC BY 4.0 |
+| `train.txt`, `dev.txt`, `test.txt` | AlbNER, official splits (500 / 100 / 300 sentences), CoNLL format, as used in the paper | Çano, *AlbNER Named Entity Recognition in Albanian*, LINDAT/CLARIAH-CZ, 2023, <http://hdl.handle.net/11234/1-5214>; paper: [arXiv:2309.08741](https://arxiv.org/abs/2309.08741) | CC BY 4.0 |
 | `fresh.txt` | Fresh test set: 100 sentences, 195 entities, CoNLL format | Albanian Wikipedia articles created between 1 October and 4 December 2026; labelled by the first author | CC BY-SA 4.0 |
 | `contamination/fresh_annotated.tsv` | The same 100 sentences and labels, one token per line | as above | CC BY-SA 4.0 |
 | `contamination/fresh_to_annotate.tsv` | The 100 sentences before labelling | as above | CC BY-SA 4.0 |
