@@ -3,8 +3,8 @@
 Derived from the train and dev splits only (600 sentences, 1,179 entities). The test split
 was not consulted. Numbers in brackets are counts in those 600 sentences.
 
-This sheet describes what Çano did, not what is correct. His paper gives no rules beyond
-the CoNLL-2003 category list.
+This sheet describes the conventions AlbNER follows in practice. The AlbNER paper gives no
+rules beyond the CoNLL-2003 category list.
 
 ## General
 

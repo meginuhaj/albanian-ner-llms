@@ -16,7 +16,7 @@ test-set contamination.
 | `data/` | AlbNER as used, the fresh test set, the contamination controls and the fine-tuning files (see `data/README.md`) |
 | `predictions/round2/` | One JSON file per run: configuration, scores and every raw model answer |
 | `predictions/contamination/` | Completions from the contamination probe |
-| `predictions/step1_predictions/`, `step4_predictions/`, `fewshot_predictions.json` | Runs from our first study (September 2026), used for the two models that are no longer served and for comparisons |
+| `predictions/step1_predictions/`, `step4_predictions/`, `fewshot_predictions.json` | Runs from the first round of our experiments (September 2026), used for the two models that are no longer served and for comparisons |
 | `logs/` | Per-run logs (serving provider, finish reasons, token counts, cost, latency) and the analysis outputs |
 
 ## Prompts
