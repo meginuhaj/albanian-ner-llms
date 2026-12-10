@@ -76,16 +76,18 @@ def xlmr(size):
     return mean(f1), min(f1), max(f1)
 
 
-fig, ax = plt.subplots(figsize=(W, 2.6))
+YMIN, YMAX = 0.62, 0.86  # models below YMIN (Llama 3.1 8B) are drawn on the bottom edge
+fig, ax = plt.subplots(figsize=(W, 2.85))
 (lm, llo, lhi), (bm, blo, bhi) = xlmr("large"), xlmr("base")
 ax.axhspan(llo, lhi, color=XLMR, alpha=0.13, zorder=0, lw=0,
-           label="XLM-R large, range of 3 seeds")  # range of the 3 large seeds
-ax.axhline(lm, color=XLMR, ls="--", lw=0.9, zorder=1,
-           label="XLM-R large, fine-tuned")
-ax.axhline(bm, color=XLMR, ls=":", lw=1.0, zorder=1, label="XLM-R base, fine-tuned")
+           label="XLM-R large, seed range")  # range of the 3 large seeds
+ax.axhline(lm, color=XLMR, ls="--", lw=0.9, zorder=1, label="XLM-R large")
+ax.axhline(bm, color=XLMR, ls=":", lw=1.0, zorder=1, label="XLM-R base")
 
 for p in pts:
     col = OLD if p["old"] else NEW
+    if p["f1"] < YMIN:  # off scale (Llama 3.1 8B): named in the caption; frontier runs off the bottom
+        continue
     ax.errorbar(p["cost"], p["f1"], yerr=[[p["f1"] - p["lo"]], [p["hi"] - p["f1"]]], fmt="none",
                 ecolor=col, elinewidth=0.6, capsize=0, zorder=2)
     ax.plot(p["cost"], p["f1"], marker="o" if not p["old"] else "s", ms=4.5,
@@ -98,19 +100,21 @@ for p in sorted(pts, key=lambda q: q["cost"]):
         front.append(p)
         best = p["f1"]
 ax.plot([p["cost"] for p in front], [p["f1"] for p in front], color="0.25", lw=0.8, zorder=2,
-        label="best accuracy for the cost")
+        label="cost frontier")
 
 OFFSET = {  # label placement (points), set by eye after rendering
-    "Mistral Large 4": (-4, 6, "right"), "Gemma 4 31B": (-4, 7, "right"), "Qwen3.8 27B": (4, -4, "left"),
-    "DeepSeek V4 Pro": (6, 0, "left"), "gpt-oss-120b": (5, -3, "left"), "gpt-oss-120b (high)": (5, -6, "left"),
-    "gpt-oss-20b": (4, -11, "left"), "Mistral Small 3.2": (5, 2, "left"), "Qwen2.5 72B": (5, -3, "left"),
-    "Llama 3.1 8B": (5, -3, "left"),
+    "Mistral Large 4": (-5, 5, "right"), "Gemma 4 31B": (-5, 4, "right"), "Qwen3.8 27B": (5, -7, "left"),
+    "DeepSeek V4 Pro": (5, -6, "left"), "gpt-oss-120b": (5, -4, "left"), "gpt-oss-120b (high)": (5, -6, "left"),
+    "gpt-oss-20b": (5, -9, "left"), "Mistral Small 3.2": (5, 1, "left"), "Qwen2.5 72B": (5, 0, "left"),
 }
 for p in pts:
+    if p["f1"] < YMIN:
+        continue
     dx, dy, ha = OFFSET[p["label"]]
-    ax.annotate(p["label"], (p["cost"], p["f1"]), xytext=(dx, dy), textcoords="offset points",
-                fontsize=FS, ha=ha, va="center",
-                bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.85), zorder=5)
+    ax.annotate(p["label"], (p["cost"], p["f1"]), xytext=(dx, dy),
+                textcoords="offset points", fontsize=FS, ha=ha, va="center", zorder=5)
+ax.set_ylim(YMIN, YMAX)
+ax.set_xlim(0.03, 6.5)
 
 ax.set_xscale("log")
 # plain dollar ticks instead of 10^x (the exponents would print below 8 pt)
@@ -124,9 +128,10 @@ for s in ("top", "right"):
     ax.spines[s].set_visible(False)
 ax.plot([], [], marker="o", ms=4, mfc=NEW, mec=NEW, ls="none", label="2025–26 models")
 ax.plot([], [], marker="s", ms=4, mfc="white", mec=OLD, ls="none", label="earlier models")
-ax.legend(loc="lower right", fontsize=FS, frameon=False, handletextpad=0.4, handlelength=2.2,
-          borderaxespad=0.2)
-fig.tight_layout(pad=0.3)
+fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=3, fontsize=FS,
+           frameon=False, handletextpad=0.4, handlelength=2.0, columnspacing=1.0,
+           borderaxespad=0.1)
+fig.tight_layout(pad=0.3, rect=(0, 0.13, 1, 1))
 for ext in ("pdf", "png"):
     fig.savefig(f"{OUT}/fig_cost_frontier.{ext}", dpi=300)
 plt.close(fig)
@@ -141,26 +146,34 @@ BACKENDS = [  # label, pattern
     ("Venice\nint4", "gptoss120b_fewshot_test_low_venice-int4"),  # 15 invalid answers (logs)
     ("unpinned", "gptoss120b_fewshot_test_low_unpinned"),
 ]
-fig, ax = plt.subplots(figsize=(W, 1.85))
+# Drawn on a wide F1 scale, with Gemma 4 and XLM-R large as reference lines, so the spread
+# across backends is seen against the differences between models. Invalid answers (JSON
+# failures) are counted per backend from the same config blocks.
+fig, ax = plt.subplots(figsize=(W, 1.95))
+gemma = mean([x["micro_f1"] for x in runs("gemma4-31b_fewshot_test_off_deepinfra-fp8")])
+for y, name, ls in ((gemma, "Gemma 4 31B", "-"), (lm, "XLM-R large", "--")):
+    ax.axhline(y, color=XLMR if name.startswith("XLM") else NEW, lw=0.8, ls=ls, zorder=1)
+    ax.annotate(f"{name} ({y:.3f})", (len(BACKENDS) - 0.5, y), xytext=(-2, 3),
+                textcoords="offset points", ha="right", va="bottom", fontsize=FS)
 for i, (label, pat) in enumerate(BACKENDS):
-    f1 = [x["micro_f1"] for x in runs(pat)]
-    ax.plot([i - 0.18, i + 0.18], [mean(f1)] * 2, color="black", lw=1.2, zorder=3)
-    ax.plot([i] * 3, f1, marker="o", ms=3.5, mfc="white", mec=NEW, mew=0.8, ls="none", zorder=4)
-    ax.annotate(f"{mean(f1):.3f}", (i, max(f1)), xytext=(0, 5), textcoords="offset points",
-                ha="center", fontsize=FS)
+    c = runs(pat)
+    f1 = [x["micro_f1"] for x in c]
+    ax.plot([i - 0.2, i + 0.2], [mean(f1)] * 2, color="black", lw=1.2, zorder=3)
+    ax.plot([i] * 3, f1, marker="o", ms=3.2, mfc="white", mec=NEW, mew=0.8, ls="none", zorder=4)
+    bad = sum(x["json_failures"] for x in c)
+    if bad:
+        ax.annotate(f"{bad} invalid", (i, min(f1)), xytext=(0, -5), textcoords="offset points",
+                    ha="center", va="top", fontsize=FS)
 ax.axvline(len(BACKENDS) - 1.5, color="0.7", lw=0.5, ls=":")
-ref = mean([x["micro_f1"] for x in runs(BACKENDS[0][1])])
-ax.axhline(ref, color="0.55", lw=0.6, ls="--", zorder=1)  # bf16 reference mean
 ax.set_xticks(range(len(BACKENDS)))
 ax.set_xticklabels([b[0] for b in BACKENDS], fontsize=FS)
 ax.set_xlim(-0.5, len(BACKENDS) - 0.5)
+ax.set_ylim(0.68, 0.86)
 ax.set_ylabel("Micro F1, few-shot")
 ax.grid(True, axis="y", color="0.88", lw=0.4)
 ax.set_axisbelow(True)
 for s in ("top", "right"):
     ax.spines[s].set_visible(False)
-lo, hi = ax.get_ylim()
-ax.set_ylim(lo, hi + 0.004)
 fig.tight_layout(pad=0.3)
 for ext in ("pdf", "png"):
     fig.savefig(f"{OUT}/fig_precision.{ext}", dpi=300)

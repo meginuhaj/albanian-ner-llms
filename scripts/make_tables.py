@@ -129,7 +129,8 @@ assert all(stats([exact(json.load(open(f))) for f in glob.glob(f"{P2}/xlmr/xlmr-
 tex = r"""\begin{table}[t]
 \caption{Test results (300 sentences). Micro F1: mean of three pinned runs, range in
 parentheses; for XLM-R, mean and range of three seeds. Cost in US dollars per 1,000 sentences,
-few-shot. $^\dagger$No longer served; single unpinned run from the first study.}
+few-shot. Best value per column in bold. $^\dagger$No longer served; single unpinned run
+from our first round.}
 \label{tab:results}
 \centering
 \footnotesize
@@ -204,8 +205,8 @@ tex = r"""\begin{table}[t]
 \caption{Errors over the 584 gold entities (LLMs few-shot; means over runs or seeds):
 correct, wrong type, wrong boundary and missed entities, and spurious spans (predicted
 spans not matched to a gold entity); recall on the 245
-entities seen in training or development data and the 339 unseen; F1 per type.
-$^\dagger$Single run from the first study.}
+entities seen in training or development data and the 339 unseen; F1 per type. Best value
+per column in bold. $^\dagger$Single run from our first round.}
 \label{tab:errors}
 \centering
 \scriptsize
